@@ -17,15 +17,17 @@ menu?.addEventListener("click", () => {
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
 
-const coverArt = document.querySelector("[data-cover-click]");
-let coverAnimationTimer;
-coverArt?.addEventListener("click", () => {
-  if (document.body.classList.contains("motion-paused") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  window.clearTimeout(coverAnimationTimer);
-  coverArt.classList.remove("is-animating");
-  void coverArt.offsetWidth;
-  coverArt.classList.add("is-animating");
-  coverAnimationTimer = window.setTimeout(() => coverArt.classList.remove("is-animating"), 900);
+const folderToggle = document.querySelector("[data-folder-toggle]");
+const coverArt = folderToggle?.closest(".cover-art");
+const decalBurst = document.querySelector("[data-decal-burst]");
+folderToggle?.addEventListener("click", () => {
+  const open = folderToggle.getAttribute("aria-expanded") !== "true";
+  coverArt?.classList.toggle("is-open", open);
+  folderToggle.setAttribute("aria-expanded", String(open));
+  folderToggle.setAttribute("aria-label", open ? "Thu gọn các mẫu tem" : "Mở các mẫu tem trong folder");
+  if (decalBurst) decalBurst.setAttribute("aria-hidden", String(!open));
+  const label = folderToggle.querySelector("span");
+  if (label) label.textContent = open ? "THU GỌN MẪU TEM" : "BẤM ĐỂ XEM MẪU TEM";
 });
 
 const motion = document.querySelector("[data-motion-toggle]");

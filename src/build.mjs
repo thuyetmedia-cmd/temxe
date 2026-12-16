@@ -154,7 +154,7 @@ const homeBody = hero.replace("{{MODEL_OPTIONS}}", models.map((model) =>
   benefitCards() + '<div class="reasons-guide"><a class="button button-dark" href="loi-ich.html">Xem hướng dẫn chọn tem</a></div></div></section>' + contact();
 
 mkdirSync(resolve(dist, "san-pham"), { recursive: true });
-writePage("index.html", { title: "ManaDecal - in ấn tạo mẫu tem xe | Tem decal xe máy", bodyClass: "home-page", image: "assets/mana-cover-interactive.webp",
+writePage("index.html", { title: "ManaDecal - in ấn tạo mẫu tem xe | Tem decal xe máy", bodyClass: "home-page", image: "assets/mana-cover-interactive-v2.png",
   description: "Cập nhật các mẫu tem xe mới nhất trên thị trường. ManaDecal đề cao tính cá nhân hóa theo yêu cầu của chủ xe để tạo phong cách riêng.",
   body: homeBody, nav: "home", schema: { "@context": "https://schema.org", "@type": "WebSite", name: "Mana Decal", url: base } });
 

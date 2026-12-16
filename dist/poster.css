@@ -1,40 +1,65 @@
 .cover-hero { background: #1a1111; color: white; }
 .cover-image { display: block; width: 100%; height: auto; }
-.cover-art-trigger {
-  position: relative; display: block; width: 100%; padding: 0; overflow: hidden;
-  border: 0; color: inherit; background: #071000; text-align: center;
-}
-.cover-art-trigger .cover-image { transition: filter .55s ease, transform .8s cubic-bezier(.2,.75,.25,1); }
+.cover-art { position: relative; overflow: hidden; background: #071000; }
 .cover-brand-overlay {
-  position: absolute; z-index: 1; top: 3.5%; left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: 2; top: 2%; left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: min(72%, 1240px); padding: clamp(9px, 1.35vw, 24px) clamp(12px, 2.4vw, 44px);
-  overflow: hidden; border: 1px solid #c7f33c55; border-radius: clamp(10px, 1.5vw, 24px);
-  background: radial-gradient(ellipse, #061000f2 0%, #061000e8 69%, #061000cc 100%);
-  box-shadow: 0 0 34px #9be81c35, inset 0 0 25px #b5ee1c10;
-  pointer-events: none; isolation: isolate;
+  width: min(60%, 1000px); pointer-events: none; text-align: center;
 }
 .cover-brand-overlay::after {
-  content: ""; position: absolute; z-index: -1; inset-block: -15%; left: -32%; width: 22%;
-  background: linear-gradient(100deg, transparent, #ffffff66, #d8ff7a88, transparent);
-  transform: skewX(-18deg); animation: cover-brand-shine 5.2s ease-in-out infinite;
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #efffc977 49%, transparent 63%);
+  mix-blend-mode: screen; transform: translateX(-100%) skewX(-12deg);
+  animation: cover-brand-shine 5.2s ease-in-out infinite;
 }
 .cover-brand-name, .cover-brand-design {
   display: block; font-family: "SVN-Lolapeluza Black", "Be Vietnam Pro", sans-serif;
   font-weight: 900; text-transform: uppercase; line-height: .92;
 }
-.cover-brand-name { color: #fff; font-size: clamp(25px, 5.1vw, 108px); letter-spacing: .015em; }
+.cover-brand-name { color: #fff; font-size: clamp(25px, 4.6vw, 88px); letter-spacing: .015em; text-shadow: 0 3px 14px #000c; }
 .cover-brand-design {
-  color: #c7f33c; font-size: clamp(37px, 7.1vw, 152px); letter-spacing: -.045em;
+  color: #c7f33c; font-size: clamp(37px, 6.5vw, 124px); letter-spacing: -.045em;
   text-shadow: 0 0 10px #c7f33c8c, 0 0 30px #adff1e5c;
   animation: cover-brand-glow 3.8s ease-in-out infinite;
 }
 .cover-brand-tagline {
-  margin-top: clamp(3px, .45vw, 9px); color: #f6f8ef;
-  font-size: clamp(10px, 1.55vw, 31px); font-weight: 600; letter-spacing: .055em; line-height: 1.1;
+  margin-top: clamp(2px, .25vw, 6px); color: #f6f8ef; text-shadow: 0 2px 10px #000e;
+  font-size: clamp(10px, 1.45vw, 27px); font-weight: 700; letter-spacing: .055em; line-height: 1.1;
 }
-.cover-art-trigger.is-animating .cover-image { animation: cover-click-pop .85s cubic-bezier(.2,.75,.25,1); }
-.cover-art-trigger.is-animating .cover-brand-overlay { animation: cover-logo-pop .85s ease-out; }
+.folder-trigger {
+  position: absolute; z-index: 5; left: 50%; top: 59.5%; width: 31%; height: 31%;
+  display: grid; align-items: end; justify-items: center; padding: 0 0 2.2%;
+  transform: translate(-50%, -50%); border: 0; border-radius: 18%;
+  color: white; background: transparent; cursor: pointer;
+}
+.folder-trigger span {
+  display: inline-block; padding: clamp(5px, .7vw, 10px) clamp(9px, 1.2vw, 18px);
+  border: 1px solid #d9ff9a9e; border-radius: 99px; background: #122000b8;
+  box-shadow: 0 4px 18px #14250070; color: #fff; font-size: clamp(9px, 1vw, 16px);
+  font-weight: 800; letter-spacing: .045em; text-shadow: 0 1px 4px #000;
+  transition: background .2s ease, transform .2s ease;
+}
+.folder-trigger:hover span { background: #365400e8; transform: translateY(-2px); }
+.folder-trigger:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.decal-burst { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.decal-burst img {
+  position: absolute; left: 50%; top: 59.5%; width: clamp(64px, 9.2vw, 180px);
+  aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #f7ffe7;
+  border-radius: clamp(8px, 1vw, 16px); background: #10150a;
+  box-shadow: 0 10px 30px #000a, 0 0 20px #c4f33c75;
+  opacity: 0; transform: translate(-50%, -50%) scale(.12) rotate(0);
+  transition: left .8s cubic-bezier(.16,.8,.24,1), top .8s cubic-bezier(.16,.8,.24,1),
+    transform .8s cubic-bezier(.16,.8,.24,1), opacity .25s ease;
+}
+.cover-art.is-open .decal-burst img { opacity: 1; }
+.cover-art.is-open .decal-burst img:nth-child(1) { left: 12%; top: 42%; transform: translate(-50%, -50%) rotate(-13deg); }
+.cover-art.is-open .decal-burst img:nth-child(2) { left: 88%; top: 42%; transform: translate(-50%, -50%) rotate(12deg); }
+.cover-art.is-open .decal-burst img:nth-child(3) { left: 11%; top: 68%; transform: translate(-50%, -50%) rotate(10deg); }
+.cover-art.is-open .decal-burst img:nth-child(4) { left: 89%; top: 68%; transform: translate(-50%, -50%) rotate(-11deg); }
+.cover-art.is-open .decal-burst img:nth-child(5) { left: 34%; top: 86%; transform: translate(-50%, -50%) rotate(-8deg); }
+.cover-art.is-open .decal-burst img:nth-child(6) { left: 66%; top: 86%; transform: translate(-50%, -50%) rotate(9deg); }
+.decal-burst img:nth-child(2), .decal-burst img:nth-child(5) { transition-delay: .07s; }
+.decal-burst img:nth-child(3), .decal-burst img:nth-child(6) { transition-delay: .14s; }
 @keyframes cover-brand-shine {
   0%, 18% { left: -32%; opacity: 0; }
   35% { opacity: .8; }
@@ -43,16 +68,6 @@
 @keyframes cover-brand-glow {
   0%, 100% { text-shadow: 0 0 10px #c7f33c70, 0 0 24px #adff1e40; }
   50% { text-shadow: 0 0 18px #d9ff5cbd, 0 0 42px #adff1e80; }
-}
-@keyframes cover-click-pop {
-  0% { transform: scale(1); filter: brightness(1); }
-  38% { transform: scale(1.018); filter: brightness(1.14) saturate(1.1); }
-  100% { transform: scale(1); filter: brightness(1); }
-}
-@keyframes cover-logo-pop {
-  0% { transform: translateX(-50%) scale(1); }
-  45% { transform: translateX(-50%) scale(1.045); }
-  100% { transform: translateX(-50%) scale(1); }
 }
 .cover-caption {
   background: linear-gradient(110deg, #241514, #421b16);
@@ -101,10 +116,19 @@
 }
 .qr-open:hover { background: #1235af; }
 @media (max-width: 760px) {
-  .cover-brand-overlay { top: 3%; width: min(88%, 560px); padding: 8px 12px; }
+  .cover-brand-overlay { top: 2%; width: min(64%, 560px); }
   .cover-brand-name { font-size: clamp(23px, 6.2vw, 43px); }
   .cover-brand-design { font-size: clamp(34px, 8.5vw, 60px); }
   .cover-brand-tagline { font-size: clamp(10px, 2.3vw, 15px); }
+  .folder-trigger { width: 34%; height: 33%; top: 60%; padding-bottom: 2%; }
+  .folder-trigger span { max-width: 95%; font-size: clamp(8px, 2.1vw, 12px); }
+  .decal-burst img { width: clamp(52px, 16vw, 82px); border-width: 1px; }
+  .cover-art.is-open .decal-burst img:nth-child(1) { left: 12%; top: 41%; }
+  .cover-art.is-open .decal-burst img:nth-child(2) { left: 88%; top: 41%; }
+  .cover-art.is-open .decal-burst img:nth-child(3) { left: 10%; top: 68%; }
+  .cover-art.is-open .decal-burst img:nth-child(4) { left: 90%; top: 68%; }
+  .cover-art.is-open .decal-burst img:nth-child(5) { left: 32%; top: 86%; }
+  .cover-art.is-open .decal-burst img:nth-child(6) { left: 68%; top: 86%; }
   .cover-caption { padding: 17px 0 20px; }
   .cover-caption-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cover-caption p { font-size: 16px; }
@@ -112,7 +136,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cover-brand-overlay::after, .cover-brand-design { animation: none; }
-  .cover-art-trigger .cover-image { transition: none; }
-  .cover-art-trigger.is-animating .cover-image, .cover-art-trigger.is-animating .cover-brand-overlay { animation: none; }
+  .decal-burst img, .folder-trigger span { transition: none; }
 }
 .motion-paused .cover-brand-overlay::after, .motion-paused .cover-brand-design { animation: none; }
+.motion-paused .decal-burst img, .motion-paused .folder-trigger span { transition: none; }
