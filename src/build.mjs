@@ -155,7 +155,7 @@ const homeBody = hero.replace("{{MODEL_OPTIONS}}", models.map((model) =>
 
 mkdirSync(resolve(dist, "san-pham"), { recursive: true });
 writePage("index.html", { title: "ManaDecal - in ấn tạo mẫu tem xe | Tem decal xe máy", bodyClass: "home-page", image: "assets/mana-cover-interactive.webp",
-  description: "Khám phá 57 mẫu tem decal xe máy cho Exciter 150, Exciter 155, Wave 110, Air Blade 160, Winner X 150, Winner 150 và Vario 125 tại Mana Decal.",
+  description: "Cập nhật các mẫu tem xe mới nhất trên thị trường. ManaDecal đề cao tính cá nhân hóa theo yêu cầu của chủ xe để tạo phong cách riêng.",
   body: homeBody, nav: "home", schema: { "@context": "https://schema.org", "@type": "WebSite", name: "Mana Decal", url: base } });
 
 for (const model of models) {

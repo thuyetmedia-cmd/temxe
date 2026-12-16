@@ -17,6 +17,17 @@ menu?.addEventListener("click", () => {
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
 
+const coverArt = document.querySelector("[data-cover-click]");
+let coverAnimationTimer;
+coverArt?.addEventListener("click", () => {
+  if (document.body.classList.contains("motion-paused") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  window.clearTimeout(coverAnimationTimer);
+  coverArt.classList.remove("is-animating");
+  void coverArt.offsetWidth;
+  coverArt.classList.add("is-animating");
+  coverAnimationTimer = window.setTimeout(() => coverArt.classList.remove("is-animating"), 900);
+});
+
 const motion = document.querySelector("[data-motion-toggle]");
 function setMotionPaused(paused) {
   document.body.classList.toggle("motion-paused", paused);
