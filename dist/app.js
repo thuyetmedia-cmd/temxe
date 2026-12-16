@@ -21,19 +21,35 @@ const folderToggle = document.querySelector("[data-folder-toggle]");
 const coverArt = folderToggle?.closest(".cover-art");
 const decalBurst = document.querySelector("[data-decal-burst]");
 let burstCloseTimer;
-folderToggle?.addEventListener("click", () => {
-  const open = folderToggle.getAttribute("aria-expanded") !== "true";
-  window.clearTimeout(burstCloseTimer);
-  coverArt?.classList.toggle("is-closing", false);
+let burstResetTimer;
+let burstPulseTimer;
+function setBurstOpen(open) {
   coverArt?.classList.toggle("is-open", open);
-  if (!open && coverArt) {
-    coverArt.classList.add("is-closing");
-    burstCloseTimer = window.setTimeout(() => coverArt.classList.remove("is-closing"), 900);
-  }
-  folderToggle.setAttribute("aria-expanded", String(open));
-  folderToggle.setAttribute("aria-label", open ? "Thu gọn các mẫu tem" : "Mở các mẫu tem trong folder");
+  folderToggle?.setAttribute("aria-expanded", String(open));
   if (decalBurst) decalBurst.setAttribute("aria-hidden", String(!open));
-});
+}
+function triggerDecalBurst() {
+  if (!coverArt || !folderToggle) return;
+  window.clearTimeout(burstCloseTimer);
+  window.clearTimeout(burstResetTimer);
+  window.clearTimeout(burstPulseTimer);
+  coverArt?.classList.toggle("is-closing", false);
+  if (coverArt.classList.contains("is-open")) {
+    coverArt.classList.remove("is-reburst");
+    void coverArt.offsetWidth;
+    coverArt.classList.add("is-reburst");
+    burstPulseTimer = window.setTimeout(() => coverArt.classList.remove("is-reburst"), 560);
+  } else {
+    void coverArt.offsetWidth;
+    setBurstOpen(true);
+  }
+  burstCloseTimer = window.setTimeout(() => {
+    setBurstOpen(false);
+    coverArt.classList.add("is-closing");
+    burstResetTimer = window.setTimeout(() => coverArt.classList.remove("is-closing"), 900);
+  }, 2600);
+}
+coverArt?.addEventListener("click", triggerDecalBurst);
 
 const motion = document.querySelector("[data-motion-toggle]");
 function setMotionPaused(paused) {
