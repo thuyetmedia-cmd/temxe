@@ -1,0 +1,149 @@
+/* White and pale green surfaces throughout the site. */
+:is(.inner-page, .home-page) {
+  color-scheme: light;
+  --page-ink: #203123;
+  --page-green: #316b30;
+  --page-muted: #4b614b;
+  --page-border: #c5d8bb;
+  --light-grid: clamp(64px, 7vw, 94px);
+  background: #fff;
+  color: var(--page-ink);
+}
+:is(.inner-page, .home-page) .site-header, :is(.inner-page, .home-page) .footer {
+  background: #fff; color: var(--page-ink); border-color: var(--page-border);
+}
+:is(.inner-page, .home-page) .site-header { border-bottom: 1px solid var(--page-border); }
+:is(.inner-page, .home-page) .brand-name, :is(.inner-page, .home-page) .main-nav a { color: var(--page-ink); }
+:is(.inner-page, .home-page) .brand-name span, :is(.inner-page, .home-page) .footer-brand { color: var(--page-green); }
+:is(.inner-page, .home-page) .main-nav a:hover, :is(.inner-page, .home-page) .main-nav a.active { color: var(--page-green); }
+:is(.inner-page, .home-page) .main-nav a.active::after { background: #70a92f; }
+:is(.inner-page, .home-page) .header-cta { background: #b8f500; color: #18260a; border-color: #a0d900; }
+:is(.inner-page, .home-page) .header-cta:hover { background: #cffb46; color: #18260a; }
+:is(.inner-page, .home-page) .grid-field {
+  position: relative;
+  isolation: isolate;
+  color: var(--page-ink);
+  background-color: #fff;
+  background-image:
+    url("assets/soft-green-curves.svg?v=white"),
+    url("assets/green-curve-bottom.svg?v=white"),
+    radial-gradient(ellipse at 29% 34%, #edf6e7 0%, #f7faf4 38%, #ffffff 76%);
+  background-size: min(57vw, 650px) auto, min(57vw, 650px) auto, cover;
+  background-repeat: no-repeat;
+  background-position: left top, right bottom, center;
+  animation: none;
+}
+:is(.inner-page, .home-page) .grid-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #8ab66a40 1px, transparent 1px),
+    linear-gradient(to bottom, #8ab66a40 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, #8eb87680 2px, transparent 2.6px);
+  background-size: var(--light-grid) var(--light-grid);
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 12%, #000c 40%, transparent 78%);
+  animation: light-grid-drift 70s linear infinite;
+}
+@keyframes light-grid-drift {
+  to {
+    background-position: var(--light-grid) var(--light-grid);
+  }
+}
+:is(.inner-page, .home-page) .grid-field > .wrap { position: relative; z-index: 1; }
+:is(.inner-page, .home-page).motion-paused .grid-field::before { animation-play-state: paused; }
+:is(.inner-page, .home-page) .catalog-heading h1, :is(.inner-page, .home-page) .catalog-heading h2,
+:is(.inner-page, .home-page) .benefits-heading h1, :is(.inner-page, .home-page) .seo-guide h2,
+:is(.inner-page, .home-page) .detail-copy h1, :is(.inner-page, .home-page) .teaser-inner h2 {
+  color: #285b29;
+}
+:is(.inner-page, .home-page) .section-eyebrow, :is(.inner-page, .home-page) .brand-kicker { color: #46643d; }
+:is(.inner-page, .home-page) .square-mark, :is(.inner-page, .home-page) .brand-kicker span { background: #6c9e2f; }
+:is(.inner-page, .home-page) .catalog-heading p, :is(.inner-page, .home-page) .benefits-heading p,
+:is(.inner-page, .home-page) .teaser-inner p, :is(.inner-page, .home-page) .catalog-note, :is(.inner-page, .home-page) .catalog-subheading > span,
+:is(.inner-page, .home-page) .breadcrumb, :is(.inner-page, .home-page) .detail-copy p, :is(.inner-page, .home-page) .seo-guide p {
+  color: var(--page-muted);
+}
+:is(.inner-page, .home-page) .model-tab { background: #f7fbf3; color: var(--page-ink); border-color: #b8cfae; }
+:is(.inner-page, .home-page) .model-tab small { color: #51684a; }
+:is(.inner-page, .home-page) .model-tab:hover { color: #285b29; border-color: #6c9e2f; }
+:is(.inner-page, .home-page) .model-tab.selected { background: #a9db70; color: #1e310e; border-color: #81b548; }
+:is(.inner-page, .home-page) .model-tab.selected small { color: #33491b; }
+:is(.inner-page, .home-page) .product-card, :is(.inner-page, .home-page) .detail-photo {
+  background: #fff; color: var(--page-ink); border-color: #ceddca;
+  box-shadow: 0 4px 0 #dce8d5;
+}
+:is(.inner-page, .home-page) .product-card:hover, :is(.inner-page, .home-page) .product-card:focus-within {
+  box-shadow: 0 7px 0 #a9c397;
+}
+:is(.inner-page, .home-page) .product-card h3, :is(.inner-page, .home-page) .catalog-subheading h2 { color: #233723; }
+:is(.inner-page, .home-page) .product-model, :is(.inner-page, .home-page) .detail-photo figcaption { color: #52674d; }
+:is(.inner-page, .home-page) .purchase-file { background: #a9db70; color: #1e310e; border-color: #85b951 !important; }
+:is(.inner-page, .home-page) .purchase-file:hover { background: #bce589; }
+:is(.inner-page, .home-page) .purchase-tem { background: #e5f1da; color: #285b29; border-color: #aec99f !important; }
+:is(.inner-page, .home-page) .purchase-tem:hover { background: #d2e8bf; }
+:is(.inner-page, .home-page) .breadcrumb a, :is(.inner-page, .home-page) .back-link, :is(.inner-page, .home-page) .guide-links a,
+:is(.inner-page, .home-page) .detail-copy .detail-color, :is(.inner-page, .home-page) .seo-guide h3, :is(.inner-page, .home-page) .seo-guide summary {
+  color: #316b30;
+}
+:is(.inner-page, .home-page) .breadcrumb [aria-current] { color: var(--page-ink); }
+:is(.inner-page, .home-page) .ribbon-band { background-color: #e5f1da; }
+:is(.inner-page, .home-page) .benefits-page .ribbon-art { opacity: .28; }
+:is(.inner-page, .home-page) .benefit-card {
+  background: #fff; color: var(--page-ink); border-color: #c9ddbf; box-shadow: 0 5px 0 #dce8d5;
+}
+:is(.inner-page, .home-page) .benefit-card h3 { color: #285b29; }
+:is(.inner-page, .home-page) .benefit-number { background: #a9db70; color: #1c2c0d; }
+:is(.inner-page, .home-page) .seo-guide { background: #fff; color: var(--page-ink); }
+:is(.inner-page, .home-page) .guide-links a, :is(.inner-page, .home-page) .seo-guide details,
+:is(.inner-page, .home-page) .related-section, :is(.inner-page, .home-page) .benefit-teaser { border-color: var(--page-border); }
+:is(.inner-page, .home-page) .brand-contact {
+  background: linear-gradient(110deg, #f1f8eb, #ffffff 68%, #e5f3d9);
+  color: var(--page-ink); border-top-color: #9acb4f;
+}
+:is(.inner-page, .home-page) .brand-contact h2 { color: #285b29; }
+:is(.inner-page, .home-page) .brand-contact p, :is(.inner-page, .home-page) .zalo-code figcaption { color: var(--page-muted); }
+:is(.inner-page, .home-page) .brand-secondary { color: #285b29; border-color: #91b783; }
+:is(.inner-page, .home-page) .brand-secondary:hover { background: #dceecf; }
+:is(.inner-page, .home-page) .button-dark { background: #285b29; color: #fff; border-color: #285b29; }
+:is(.inner-page, .home-page) .footer-brand img, :is(.inner-page, .home-page) .motion-toggle { border-color: #b8cfae; }
+:is(.inner-page, .home-page) .footer, :is(.inner-page, .home-page) .motion-toggle { color: #425a3e; }
+:is(.inner-page, .home-page) .qr-dialog { background: #f5faef; color: var(--page-ink); border-color: #aec99f; }
+:is(.inner-page, .home-page) .qr-kicker, :is(.inner-page, .home-page) .qr-dialog h2, :is(.inner-page, .home-page) .qr-phone { color: #285b29; }
+:is(.inner-page, .home-page) #qr-context, :is(.inner-page, .home-page) .qr-instruction { color: var(--page-muted); }
+:is(.inner-page, .home-page) .qr-close { background: #e5f1da; color: var(--page-ink); border-color: #aec99f; }
+:is(.inner-page, .home-page) .header-cta, :is(.inner-page, .home-page) .brand-primary, :is(.inner-page, .home-page) .qr-open {
+  background: #a9db70; color: #1e310e; border-color: #85b951;
+}
+:is(.inner-page, .home-page) .header-cta:hover, :is(.inner-page, .home-page) .brand-primary:hover, :is(.inner-page, .home-page) .qr-open:hover {
+  background: #bce589; color: #1e310e;
+}
+:is(.inner-page, .home-page) button:focus-visible, :is(.inner-page, .home-page) a:focus-visible { outline-color: #4c8629; }
+@media (max-width: 760px) {
+  :is(.inner-page, .home-page) .grid-field { background-size: 78vw auto, 78vw auto, cover; }
+  :is(.inner-page, .home-page) .main-nav { background: #f4f9ef; border-color: var(--page-border); }
+  :is(.inner-page, .home-page) .main-nav a, :is(.inner-page, .home-page) .main-nav a.active { color: var(--page-ink); }
+  :is(.inner-page, .home-page) .main-nav a.active::after { background: #70a92f; }
+  :is(.inner-page, .home-page) .menu-toggle { background: #e7f2de; color: var(--page-ink); border-color: #b8cfae; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  :is(.inner-page, .home-page) .benefit-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.inner-page, .home-page) .grid-field::before { animation: none !important; }
+}
+.home-page .cover-caption {
+  background: #fff;
+  border-bottom-color: #b7d69e;
+  color: #203123;
+}
+.home-page .cover-caption h1 { color: #285b29; }
+.home-page .cover-caption p { color: #4b614b; }
+.home-page .poster-primary {
+  background: #a9db70; color: #1e310e; border-color: #85b951 !important;
+}
+.home-page .poster-primary:hover { background: #bce589; }
+.home-page .poster-secondary { color: #285b29; border-color: #aac69b; }
+.home-page .poster-secondary:hover { background: #eaf5e2; border-color: #8ab16e; }

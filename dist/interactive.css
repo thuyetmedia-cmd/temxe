@@ -1,0 +1,96 @@
+/* A single light sweep when an interactive choice receives focus or hover. */
+:is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -60%;
+  bottom: -60%;
+  left: -55%;
+  width: 35%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(218, 255, 143, .38) 25%, rgba(255, 255, 242, .85) 52%, transparent);
+  transform: skewX(-22deg);
+}
+@keyframes mana-light-sweep {
+  0% { transform: translateX(0) skewX(-22deg); opacity: 0; }
+  22% { opacity: 1; }
+  78% { opacity: .8; }
+  100% { transform: translateX(490%) skewX(-22deg); opacity: 0; }
+}
+@media (hover: hover) {
+  :is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit):hover::before {
+    animation: mana-light-sweep .65s ease-out;
+  }
+}
+:is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit):focus-visible::before,
+:is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit):active::before {
+  animation: mana-light-sweep .65s ease-out;
+}
+.advice-dialog {
+  width: min(420px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #c5d8bb;
+  border-radius: 18px;
+  background: #fff;
+  color: #203123;
+  box-shadow: 0 18px 65px #16290e45;
+  overflow: auto;
+}
+.advice-dialog::backdrop { background: #10200cb0; backdrop-filter: blur(3px); }
+.advice-content { position: relative; padding: 26px; }
+.advice-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c5d8bb;
+  border-radius: 10px;
+  background: #f5faef;
+  color: #285b29;
+  font-size: 25px;
+  cursor: pointer;
+}
+.advice-kicker { color: #4d733a; font-size: 12px; font-weight: 800; letter-spacing: .15em; }
+.advice-content h2 { color: #285b29; font-size: 29px; margin: 4px 0 8px; }
+.advice-content p:not(.advice-kicker) { color: #4b614b; line-height: 1.5; }
+.advice-content form { display: grid; gap: 9px; margin-top: 18px; }
+.advice-content label { font-weight: 700; }
+.advice-content select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #a9c398;
+  border-radius: 9px;
+  background: #f8fbf5;
+  color: #203123;
+  font: inherit;
+}
+.advice-submit {
+  min-height: 46px;
+  margin-top: 9px;
+  border: 1px solid #91be32;
+  border-radius: 10px;
+  background: #b8f500;
+  color: #18260a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.motion-paused *::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.button, .header-cta, .model-tab, .purchase-actions a, .main-nav a, .product-image-link, .motion-toggle, .qr-open, .advice-submit)::before {
+    animation: none !important;
+  }
+}
+
+.home-page .benefits-heading h2 { color: #285b29; margin-top: 8px; }
+.home-page .reasons-guide { margin-top: 20px; text-align: center; }

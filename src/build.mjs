@@ -1,0 +1,201 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { models, styles, number, productSlug, imagePath } from "./catalog.mjs";
+
+const base = "https://mana-decal-studio.versatilehost2.chatgpt.site/";
+const dist = resolve("dist");
+const shell = readFileSync("src/shell.html", "utf8");
+const hero = readFileSync("src/hero.html", "utf8");
+const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const modelUrl = (model) => "san-pham/" + model.slug + ".html";
+const productUrl = (model, index) => "san-pham/" + productSlug(model, index) + ".html";
+const productName = (model, index) => "Tem xe " + model.name + " – Mẫu " + number(index);
+const publicPath = (path) => path === "index.html" ? "" : path.replace(/\.html$/, "");
+
+function writePage(path, options) {
+  const root = path.includes("/") ? "../" : "";
+  const canonical = base + publicPath(path);
+  const schema = options.schema ? '<script type="application/ld+json">' + JSON.stringify(options.schema).replace(/</g, "\\u003c") + "</script>" : "";
+  const values = {
+    TITLE: esc(options.title), DESCRIPTION: esc(options.description), CANONICAL: esc(canonical),
+  OGIMAGE: esc(base + (options.image || "assets/mana-cover-interactive.webp")), OGTYPE: options.product ? "product" : "website",
+    ROOT: root, BODY: options.body, BODYCLASS: options.bodyClass || "inner-page",
+    SCHEMA: schema, NAV_HOME: options.nav === "home" ? 'class="active" aria-current="page"' : "",
+    NAV_PRODUCTS: options.nav === "products" ? 'class="active"' : "",
+    NAV_BENEFITS: options.nav === "benefits" ? 'class="active" aria-current="page"' : ""
+  };
+  const html = shell.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => values[key] ?? "")
+    .replace(/href="([^"]*?)\.html(?=[#?"])/g, (_, path) =>
+      'href="' + (path.endsWith("index") ? (path.slice(0, -5) || "./") : path));
+  writeFileSync(resolve(dist, path), html, "utf8");
+}
+
+function ribbon() {
+  return '<div class="ribbon-art" aria-hidden="true"><svg viewBox="0 0 1800 340" preserveAspectRatio="xMidYMid slice">' +
+    '<g class="ribbon-motion"><path d="M -250 300 L 235 72 Q 265 57 300 72 L 670 250 Q 705 265 740 246 L 1110 68 Q 1140 54 1175 72 L 1540 246 Q 1580 263 1620 244 L 1990 70" fill="none" stroke="#537b11" stroke-width="82"/>' +
+    '<path id="ribbon-path" d="M -250 285 L 235 57 Q 265 42 300 57 L 670 235 Q 705 250 740 231 L 1110 53 Q 1140 39 1175 57 L 1540 231 Q 1580 248 1620 229 L 1990 55" fill="none" stroke="#b6f600" stroke-width="66"/>' +
+    '<text fill="#10170a" font-size="27" font-weight="900" letter-spacing="1.5"><textPath href="#ribbon-path" startOffset="0%">' +
+    Array(12).fill("MANA DECAL - THIẾT KẾ TEM XE ★ ").join("") + '</textPath></text></g></svg></div>';
+}
+
+function modelNav(active, root) {
+  return '<nav class="model-nav" aria-label="Chọn dòng xe">' + models.map((model) =>
+    '<a class="model-tab' + (active.slug === model.slug ? " selected" : "") + '" ' +
+    (active.slug === model.slug ? 'aria-current="true" ' : "") + 'href="' + root + modelUrl(model) + '#mau-tem">' +
+    '<span>' + esc(model.name) + '</span><small>8 mẫu</small></a>'
+  ).join("") + "</nav>";
+}
+
+function purchaseLinks(model, index) {
+  const name = esc(model.name + " · Mẫu " + number(index));
+  return '<div class="purchase-actions">' +
+    '<a class="purchase-file" href="#lien-he" data-qr="Mua file" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua file ' + name + ' qua Zalo">Mua file</a>' +
+    '<a class="purchase-tem" href="#lien-he" data-qr="Mua tem" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua tem ' + name + ' qua Zalo">Mua tem</a></div>';
+}
+
+function productCard(model, index, root) {
+  const style = styles[index];
+  const title = "Mẫu " + number(index) + " · " + style.color;
+  return '<article class="product-card"><a class="product-image-link" href="' + root + productUrl(model, index) + '" aria-label="Xem ' + esc(model.name + " " + title) + '">' +
+    '<img src="' + root + imagePath(model, index) + '" width="506" height="335" loading="lazy" alt="' +
+    esc("Minh họa tem xe " + model.name + " " + title) + '">' +
+    '</a><div class="product-card-copy"><span class="product-model">' + esc(model.maker + " " + model.name) + '</span>' +
+    '<h3>' + esc(title) + '</h3>' + purchaseLinks(model, index) + '</div></article>';
+}
+
+function catalog(model, root, home) {
+  const heading = home
+    ? '<div class="eyebrow section-eyebrow"><span class="square-mark"></span> DANH MỤC SẢN PHẨM</div><h2 id="catalog-title">MẪU TEM NỔI BẬT</h2>'
+    : '<nav class="breadcrumb" aria-label="Đường dẫn"><a href="../index.html">Trang chủ</a><span> / </span><a href="../index.html#mau-tem">Sản phẩm</a><span> / </span><span aria-current="page">' + esc(model.name) + '</span></nav>' +
+      '<div class="eyebrow section-eyebrow"><span class="square-mark"></span> ' + esc(model.maker) + '</div><h1 id="catalog-title">TEM XE ' + esc(model.name.toUpperCase()) + '</h1>';
+  return '<section id="mau-tem" class="catalog-section grid-field" aria-labelledby="catalog-title"><div class="wrap catalog-inner">' +
+    '<div class="catalog-heading">' + heading + '</div>' +
+    modelNav(model, root) +
+    '<div class="catalog-subheading"><h2>Tem xe ' + esc(model.name) + '</h2><span>8 mẫu</span></div>' +
+    '<div class="product-grid">' + styles.map((_, i) => productCard(model, i, root)).join("") + '</div>' +
+    '<p class="catalog-note">Hình ảnh minh họa ý tưởng. Khi nhắn Zalo, bạn có thể gửi tên dòng xe và số mẫu để shop hỗ trợ.</p>' +
+    '</div></section>';
+}
+
+const benefits = [
+  ["10 năm kinh nghiệm", "Đã phục vụ nhiều khách hàng, ManaDecal thấu hiểu nhu cầu và những yêu cầu khác nhau khi thiết kế tem xe."],
+  ["Thông tin được xác thực", "Thông tin về dòng xe, mẫu tem và yêu cầu in được kiểm tra, đối chiếu trước khi xác nhận để bạn yên tâm lựa chọn."],
+  ["File vector chuẩn in ấn", "File vector giữ đường nét sắc nét khi thay đổi kích thước, thuận tiện cho việc gia công và in tem theo kích thước phù hợp."],
+  ["Tư vấn theo phong cách riêng", "ManaDecal hỗ trợ chọn mẫu và phối màu theo sở thích, màu sơn và kiểu dáng xe để tạo diện mạo mang dấu ấn riêng."]
+];
+
+function benefitCards() {
+  return '<div class="benefit-cards">' + benefits.map(([title, detail], i) =>
+    '<article class="benefit-card"><span class="benefit-number">' + number(i) + '</span><h3>' +
+    esc(title) + '</h3><p>' + esc(detail) + '</p></article>'
+  ).join("") + "</div>";
+}
+
+function contact(root = "") {
+  return '<section id="lien-he" class="contact brand-contact"><div class="wrap contact-inner">' +
+    '<div><div class="brand-kicker"><span></span> MANA DECAL</div><h2>LIÊN HỆ MANA DECAL</h2>' +
+    '<p>Liên hệ để hỏi mua file thiết kế hoặc tem dán xe.</p><div class="contact-actions">' +
+    '<a class="button brand-primary" href="tel:0394007899">Gọi 0394 007 899</a>' +
+    '<a class="button brand-secondary" href="#lien-he" data-qr="Chat Zalo" aria-haspopup="dialog" aria-controls="qr-zalo">Chat Zalo</a></div></div>' +
+    '<figure class="zalo-code"><img src="' + root + 'assets/zalo-qr.png" width="1000" height="1000" loading="lazy" alt="Mã QR Zalo do Mana Decal cung cấp">' +
+    '<figcaption>Quét QR Zalo</figcaption></figure></div></section>';
+}
+
+function breadcrumb(items) {
+  return '<nav class="breadcrumb" aria-label="Đường dẫn">' + items.map(([name, href]) =>
+    href ? '<a href="' + href + '">' + esc(name) + '</a>' : '<span aria-current="page">' + esc(name) + '</span>'
+  ).join('<span aria-hidden="true"> / </span>') + "</nav>";
+}
+
+function crumbs(items) {
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, url], i) => ({
+      "@type": "ListItem", position: i + 1, name, item: base + publicPath(url)
+    })) };
+}
+
+function collectionSchema(model) {
+  return { "@context": "https://schema.org", "@type": "CollectionPage",
+    name: "Tem xe " + model.name, url: base + publicPath(modelUrl(model)),
+    mainEntity: { "@type": "ItemList", numberOfItems: styles.length,
+      itemListElement: styles.map((_, i) => ({ "@type": "ListItem", position: i + 1,
+        url: base + publicPath(productUrl(model, i)), name: productName(model, i) })) } };
+}
+
+function productBody(model, index) {
+  const style = styles[index];
+  const related = [1, 2, 3, 4].map((offset) => productCard(model, (index + offset) % styles.length, "../")).join("");
+  return '<section class="product-detail grid-field"><div class="wrap">' +
+    breadcrumb([["Trang chủ", "../index.html"], ["Sản phẩm", "../index.html#mau-tem"], [model.name, model.slug + ".html"], ["Mẫu " + number(index), ""]]) +
+    '<div class="detail-layout"><figure class="detail-photo"><img src="../' + imagePath(model, index) + '" width="506" height="335" alt="' +
+    esc("Minh họa " + productName(model, index) + " phối " + style.color) + '"><figcaption>Hình ảnh minh họa</figcaption></figure>' +
+    '<div class="detail-copy"><div class="eyebrow section-eyebrow"><span class="square-mark"></span> ' + esc(model.maker + " " + model.name) + '</div>' +
+    '<h1>' + esc(productName(model, index)) + '</h1><p class="detail-color">Phối màu ' + esc(style.color) + '</p><p>' +
+    esc(style.detail) + '</p><p>Đối chiếu đời xe và bề mặt dàn áo trước khi chọn bộ tem.</p>' +
+    purchaseLinks(model, index) +
+    '<a class="back-link" href="' + model.slug + '.html#mau-tem">Xem đủ 8 mẫu ' + esc(model.name) + '</a></div></div></div></section>' +
+    '<section class="related-section grid-field"><div class="wrap"><div class="catalog-subheading"><h2>Mẫu khác cho ' +
+    esc(model.name) + '</h2></div><div class="product-grid">' + related + '</div></div></section>' + contact("../");
+}
+
+const ribbonBand = () => '<div class="ribbon-band grid-field">' + ribbon() + '</div>';
+
+const homeBody = hero.replace("{{MODEL_OPTIONS}}", models.map((model) =>
+  '<option value="' + esc(model.name) + '">' + esc(model.name) + '</option>'
+).join("")) + catalog(models[0], "", true) + ribbonBand() +
+  '<section class="benefits-page grid-field" aria-labelledby="home-reasons"><div class="wrap benefits-inner">' +
+  '<div class="benefits-heading"><div class="eyebrow section-eyebrow"><span class="square-mark"></span> MANA DECAL</div>' +
+  '<h2 id="home-reasons">4 LÝ DO NÊN CHỌN TEM MANADECAL</h2><p>Từ tư vấn đến thiết kế file in, cùng bạn chọn bộ tem phù hợp.</p></div>' +
+  benefitCards() + '<div class="reasons-guide"><a class="button button-dark" href="loi-ich.html">Xem hướng dẫn chọn tem</a></div></div></section>' + contact();
+
+mkdirSync(resolve(dist, "san-pham"), { recursive: true });
+writePage("index.html", { title: "ManaDecal - in ấn tạo mẫu tem xe | Tem decal xe máy", bodyClass: "home-page", image: "assets/mana-cover-interactive.webp",
+  description: "Khám phá 56 mẫu tem decal xe máy cho Exciter 150, Exciter 155, Wave 110, Air Blade 160, Winner X 150, Winner 150 và Vario 125 tại Mana Decal.",
+  body: homeBody, nav: "home", schema: { "@context": "https://schema.org", "@type": "WebSite", name: "Mana Decal", url: base } });
+
+for (const model of models) {
+  writePage(modelUrl(model), {
+    title: "Tem xe " + model.name + " – 8 mẫu phối màu | Mana Decal",
+    description: "Xem 8 mẫu tem decal " + model.maker + " " + model.name + " với các phối màu từ thể thao đến tối giản. Liên hệ Zalo Mana Decal để hỏi mua file hoặc tem.",
+    image: imagePath(model, 0), body: catalog(model, "../", false) + ribbonBand() + contact("../"), nav: "products",
+    schema: collectionSchema(model)
+  });
+  for (let i = 0; i < styles.length; i++) {
+    const name = productName(model, i);
+    const description = name + " phối " + styles[i].color.toLowerCase() + ". " + styles[i].detail + " Liên hệ Mana Decal qua Zalo để hỏi mua file hoặc tem.";
+    writePage(productUrl(model, i), {
+      title: name + " · " + styles[i].color + " | Mana Decal", description,
+      image: imagePath(model, i), product: true, body: productBody(model, i), nav: "products",
+      schema: [
+        { "@context": "https://schema.org", "@type": "Product", name, description,
+          image: base + imagePath(model, i), category: "Tem decal xe máy" },
+        crumbs([["Trang chủ", ""], [model.name, modelUrl(model)], ["Mẫu " + number(i), productUrl(model, i)]])
+      ]
+    });
+  }
+}
+
+const benefitsBody = '<section class="benefits-page grid-field">' + ribbon() + '<div class="wrap benefits-inner">' +
+  breadcrumb([["Trang chủ", "index.html"], ["Vì sao chọn ManaDecal", ""]]) +
+  '<div class="benefits-heading"><div class="eyebrow section-eyebrow"><span class="square-mark"></span> MANA DECAL</div>' +
+  '<h1>4 LÝ DO NÊN CHỌN TEM MANADECAL</h1><p>Từ tư vấn đến thiết kế file in, cùng bạn chọn bộ tem phù hợp.</p></div>' +
+  benefitCards() + '</div></section>' +
+  '<section class="seo-guide"><div class="wrap guide-inner"><h2>CHỌN TEM XE MÁY PHÙ HỢP</h2>' +
+  '<p>Khi tìm tem dán xe máy, hãy đối chiếu dòng xe, đời xe và hình dáng dàn áo. Decal xe máy có thể tạo sọc thể thao hoặc điểm nhấn tối giản tùy cách phối màu. Bề mặt dán cần sạch, khô và phẳng để tem bám đều.</p>' +
+  '<h3>Tem xe theo từng dòng</h3><p>Chọn trang tương ứng để xem các mẫu phối màu của từng dòng xe.</p>' +
+  '<div class="guide-links">' + models.map((m) => '<a href="' + modelUrl(m) + '">Tem xe ' + esc(m.name) + '</a>').join("") + '</div>' +
+  '<h3>Cách chăm sóc tem sau khi dán</h3><p>Rửa xe nhẹ bằng khăn mềm và dung dịch phù hợp. Tránh chà mạnh ở mép tem hoặc phun nước áp lực cao sát mép. Hỏi shop về thời gian chờ trước khi rửa lần đầu.</p>' +
+  '<h3>Câu hỏi thường gặp</h3><details><summary>Tem có dùng chung cho mọi đời xe không?</summary><p>Kích thước và dàn áo có thể thay đổi theo đời xe. Hãy gửi ảnh xe và năm sản xuất để shop kiểm tra mẫu phù hợp.</p></details>' +
+  '<details><summary>Chọn tem bóng hay tem nhám?</summary><p>Tem bóng phản chiếu ánh sáng rõ hơn, còn tem nhám cho cảm giác dịu và ít phản chiếu. Hãy xem chất liệu thực tế trước khi chọn.</p></details>' +
+  '</div></section>' + contact();
+writePage("loi-ich.html", { title: "4 lý do chọn tem ManaDecal và cách chọn mẫu tem xe máy",
+  description: "Khám phá 4 lý do chọn tem ManaDecal, kinh nghiệm tư vấn, file vector in ấn và hướng dẫn chọn tem xe máy theo dòng xe.",
+  body: benefitsBody, nav: "benefits", schema: { "@context": "https://schema.org", "@type": "Article",
+    headline: "4 lý do nên chọn tem ManaDecal", url: base + "loi-ich", inLanguage: "vi" } });
+
+const urls = ["", "loi-ich.html", ...models.map(modelUrl),
+  ...models.flatMap((model) => styles.map((_, i) => productUrl(model, i)))];
+writeFileSync(resolve(dist, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+  urls.map((url) => "<url><loc>" + base + publicPath(url) + "</loc></url>").join("") + "</urlset>\n");
+writeFileSync(resolve(dist, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n");
+console.log("Generated " + urls.length + " pages and sitemap.");

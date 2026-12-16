@@ -1,0 +1,146 @@
+:root {
+  --orange: #ff622c;
+  --orange-dark: #b83613;
+  --coral: #f43e4f;
+  --electric: #2856ff;
+  --carbon: #151519;
+  --cream: #fff5ed;
+  --catalog-blue: #ad3515;
+  --catalog-ink: #272226;
+  --catalog-paper: #fff5ed;
+  --catalog-lime: #ffe2ce;
+  --lime: #ff682f;
+}
+body { background: var(--carbon); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #356aff; outline-offset: 3px;
+}
+.site-header { background: #101013; color: #fff; border-bottom: 1px solid #393238; }
+.brand-mark {
+  width: 43px; height: 43px; clip-path: none; border-radius: 10px;
+  background: #080809; overflow: hidden; border: 1px solid #51454a;
+}
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.brand-name { color: #fff; letter-spacing: -.065em; }
+.brand-name span { color: #ff783d; }
+.main-nav a { color: #e0d7d3; }
+.main-nav a:hover, .main-nav a.active { color: #fff; }
+.main-nav a.active::after { background: linear-gradient(90deg, var(--orange), var(--coral)); }
+.header-cta { color: #fff; background: #214cff; border-color: #5375ff; border-radius: 9px; }
+.header-cta:hover { background: #153bd7; border-color: #8298ff; }
+.mana-hero {
+  position: relative; isolation: isolate; overflow: hidden; color: white;
+  background: radial-gradient(ellipse at 86% 15%, #62301d 0, transparent 40%),
+    linear-gradient(120deg, #121217 14%, #241c22 63%, #17182b 100%);
+}
+.mana-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(120deg, transparent 0 77px, #ff9d6615 78px 79px, transparent 80px 115px);
+}
+.mana-hero-inner {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  align-items: center; gap: clamp(25px, 4vw, 68px); padding-block: clamp(46px, 7vw, 104px);
+}
+.mana-hero-copy { position: relative; z-index: 1; }
+.brand-kicker {
+  display: flex; align-items: center; gap: 10px; color: #ff915f;
+  font-size: 13px; font-weight: 800; letter-spacing: .15em; line-height: 1.4;
+}
+.brand-kicker span {
+  display: block; width: 30px; height: 5px; background: linear-gradient(90deg, #ff9b38, #f43e4f);
+  transform: skewX(-22deg);
+}
+.mana-hero h1 {
+  margin: 17px 0 14px; font-size: clamp(39px, 4.5vw, 72px); line-height: 1.02;
+  letter-spacing: -.065em; color: #fff; max-width: 700px;
+}
+.mana-hero h1 em { color: #ff753d; font-style: normal; }
+.mana-hero-copy p { color: #e5d8d3; font-size: clamp(16px, 1.4vw, 20px); max-width: 480px; }
+.mana-hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+.brand-primary { background: #ff7135; border-color: #ff7135; color: #171114; }
+.brand-primary:hover { background: #ff915e; border-color: #ff915e; }
+.brand-secondary { background: transparent; border-color: #a68e84; color: #fff; }
+.brand-secondary:hover { background: #49342e; border-color: #ff9c6d; }
+.mana-banner {
+  margin: 0; overflow: hidden; border-radius: 17px; background: #ff7d24;
+  border: 1px solid #ff9d5b; box-shadow: 0 15px 45px #08080a70, 7px 7px 0 #264eff;
+}
+.mana-banner img { width: 100%; height: auto; display: block; }
+.grid-field {
+  background-color: #fff5ed;
+  background-image: linear-gradient(to right, #d6865e30 1px, transparent 1px),
+    linear-gradient(to bottom, #d6865e30 1px, transparent 1px);
+}
+.catalog-heading h1, .catalog-heading h2, .benefits-heading h1, .seo-guide h2,
+.teaser-inner h2, .detail-copy h1 { color: #a93618; }
+.section-eyebrow { color: #75371f; }
+.square-mark { background: #f5642e; }
+.model-tab { background: #fffaf5; border-color: #d5b7a7; color: #502a20; border-radius: 8px; }
+.model-tab small { color: #78594e; }
+.model-tab:hover { color: #a93618; border-color: #ed6736; }
+.model-tab.selected { color: white; background: #a93618; border-color: #a93618; }
+.model-tab.selected small { color: #ffe1d1; }
+.product-card {
+  background: #fffdf9; border: 1px solid #d8b5a3; border-radius: 13px;
+  box-shadow: 0 4px 0 #d5ab97;
+}
+.product-card:hover, .product-card:focus-within { box-shadow: 0 7px 0 #c78a6d; }
+.product-card > .product-image-link { height: auto; }
+.product-card h3 { color: #30201b; margin-bottom: 10px; }
+.product-model { color: #714c40; }
+.purchase-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.purchase-actions a {
+  display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center;
+  min-height: 39px; padding: 7px 10px; font-weight: 800; font-size: 14px;
+  border-radius: 7px; border: 1px solid transparent; line-height: 1.3;
+}
+.purchase-file { background: #ff7135; color: #21140d; border-color: #ef6029 !important; }
+.purchase-file:hover { background: #ff905e; }
+.purchase-tem { background: #204bdf; color: #fff; border-color: #204bdf !important; }
+.purchase-tem:hover { background: #1235af; }
+.catalog-note, .catalog-subheading > span, .breadcrumb { color: #694d42; }
+.breadcrumb a, .back-link, .guide-links a { color: #9b351a; }
+.ribbon-band { background-color: #ffe5d4; }
+.benefit-card {
+  background: #ffe1c9; border: 1px solid #9d4729; box-shadow: 0 5px 0 #9d4729;
+  color: #3d271e; border-radius: 13px;
+}
+.benefit-card h3, .seo-guide h3 { color: #9d351a; }
+.benefit-number { background: #ff7c3e; color: #291610; }
+.seo-guide { background: #fffaf5; }
+.guide-links a { border-color: #e7b59b; }
+.detail-photo { border-color: #b7785b; box-shadow: 0 4px 0 #b7785b; }
+.detail-copy .detail-color { color: #8d3219; }
+.brand-contact {
+  background: linear-gradient(115deg, #231a19 0%, #3a221a 62%, #171c35 100%);
+  color: #fff; padding: 35px 0; border-top: 3px solid #ff7135;
+}
+.brand-contact h2 { margin: 8px 0; color: #fff; }
+.brand-contact p { color: #e2d1c9; }
+.zalo-code { margin: 0; text-align: center; flex: 0 0 auto; }
+.zalo-code img { width: 112px; height: 112px; display: block; border-radius: 8px; background: white; }
+.zalo-code figcaption { font-size: 13px; margin-top: 5px; color: #e6d8d2; }
+.footer { background: #101013; color: #dfd1cb; }
+.footer-brand { color: #ff8751; display: inline-flex; align-items: center; gap: 10px; }
+.footer-brand img { width: 44px; height: 44px; border-radius: 8px; border: 1px solid #493831; }
+.motion-toggle { border-color: #70574e; }
+@media (max-width: 900px) {
+  .mana-hero-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .brand-mark { width: 36px; height: 36px; border-radius: 7px; }
+  .main-nav { background: #171519; border-color: #493831; }
+  .main-nav a, .main-nav a.active { color: #fff; }
+  .main-nav a.active::after { background: #ff7135; }
+  .menu-toggle { color: white; border-color: #55463e; }
+  .mana-hero-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 30px 36px; }
+  .mana-hero h1 { font-size: clamp(37px, 8vw, 58px); margin: 12px 0 10px; }
+  .mana-hero-actions { margin-top: 16px; }
+  .mana-banner { border-radius: 11px; box-shadow: 4px 4px 0 #264eff; }
+  .brand-contact .contact-inner { align-items: flex-start; }
+  .purchase-actions { gap: 5px; }
+  .purchase-actions a { padding: 7px 6px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid-field, .ribbon-motion { animation: none !important; }
+}

@@ -1,0 +1,40 @@
+<section id="trang-chu" class="cover-hero" aria-labelledby="hero-title">
+  <img class="cover-image" src="assets/mana-cover-interactive.webp" alt="ManaDecal Design – thiết kế in ấn tem xe, với bộ sưu tập tem tông xanh neon" width="2400" height="1350" fetchpriority="high">
+  <div class="cover-caption">
+    <div class="wrap cover-caption-inner">
+      <div>
+        <h1 id="hero-title">ManaDecal - in ấn tạo mẫu tem xe</h1>
+        <p>Thiết kế và in tem decal cho Exciter, Wave, Air Blade, Winner và Vario.</p>
+      </div>
+      <div class="cover-actions">
+        <a class="button poster-primary" href="#mau-tem"><svg class="line-icon" aria-hidden="true"><use href="#grid"/></svg> Xem mẫu tem</a>
+        <a class="button poster-secondary" href="#lien-he" data-advice-open aria-haspopup="dialog" aria-controls="advice-dialog">Tư vấn chọn tem</a>
+        <a class="button poster-secondary" href="#lien-he" data-qr="Chat Zalo" aria-haspopup="dialog" aria-controls="qr-zalo"><svg class="line-icon" aria-hidden="true"><use href="#chat"/></svg> Chat Zalo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="advice-dialog" id="advice-dialog" aria-labelledby="advice-title">
+  <div class="advice-content">
+    <button class="advice-close" type="button" data-advice-close aria-label="Đóng tư vấn">×</button>
+    <p class="advice-kicker">MANA DECAL</p>
+    <h2 id="advice-title">Tư vấn chọn tem</h2>
+    <p>Chọn dòng xe và nhu cầu để trao đổi với shop qua Zalo.</p>
+    <form id="advice-form">
+      <label for="advice-model">Dòng xe</label>
+      <select id="advice-model" name="model" required>
+        <option value="">Chọn dòng xe</option>
+        {{MODEL_OPTIONS}}
+      </select>
+      <label for="advice-need">Bạn cần hỗ trợ</label>
+      <select id="advice-need" name="need" required>
+        <option value="">Chọn nhu cầu</option>
+        <option>Tư vấn chọn mẫu</option>
+        <option>Mua file thiết kế</option>
+        <option>Mua tem in</option>
+        <option>Phối màu theo yêu cầu</option>
+      </select>
+      <button class="advice-submit" type="submit">Hiện mã QR Zalo</button>
+    </form>
+  </div>
+</dialog>

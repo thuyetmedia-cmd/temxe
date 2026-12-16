@@ -1,0 +1,93 @@
+const nav = document.querySelector("#main-nav");
+const menu = document.querySelector(".menu-toggle");
+
+function closeMenu() {
+  if (!nav || !menu) return;
+  nav.classList.remove("open");
+  menu.setAttribute("aria-expanded", "false");
+  menu.setAttribute("aria-label", "Mở menu");
+}
+
+menu?.addEventListener("click", () => {
+  const open = !nav.classList.contains("open");
+  nav.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+});
+nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
+
+const motion = document.querySelector("[data-motion-toggle]");
+function setMotionPaused(paused) {
+  document.body.classList.toggle("motion-paused", paused);
+  if (motion) {
+    motion.setAttribute("aria-pressed", String(paused));
+    motion.textContent = paused ? "Bật chuyển động" : "Tạm dừng chuyển động";
+  }
+}
+try { setMotionPaused(localStorage.getItem("mana-motion-paused") === "1"); } catch {}
+motion?.addEventListener("click", () => {
+  const paused = !document.body.classList.contains("motion-paused");
+  setMotionPaused(paused);
+  try { localStorage.setItem("mana-motion-paused", paused ? "1" : "0"); } catch {}
+});
+
+const qrDialog = document.querySelector("#qr-zalo");
+let qrTrigger;
+function openQr(context, trigger) {
+  if (!qrDialog || typeof qrDialog.showModal !== "function") return false;
+  try {
+    document.querySelector("#qr-context").textContent = context;
+    if (!qrDialog.open) qrDialog.showModal();
+    qrTrigger = trigger;
+    return true;
+  } catch {
+    return false;
+  }
+}
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-qr]");
+  if (!trigger) return;
+  const action = trigger.dataset.qr;
+  const product = trigger.dataset.product;
+  if (openQr(product ? action + " · " + product : action, trigger)) event.preventDefault();
+});
+qrDialog?.querySelector("[data-qr-close]")?.addEventListener("click", () => qrDialog.close());
+qrDialog?.addEventListener("click", (event) => {
+  if (event.target !== qrDialog) return;
+  const box = qrDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) qrDialog.close();
+});
+qrDialog?.addEventListener("close", () => {
+  qrTrigger?.focus({ preventScroll: true });
+  qrTrigger = undefined;
+});
+
+const adviceDialog = document.querySelector("#advice-dialog");
+let adviceTrigger;
+document.querySelector("[data-advice-open]")?.addEventListener("click", (event) => {
+  if (!adviceDialog || typeof adviceDialog.showModal !== "function") return;
+  try {
+    adviceDialog.showModal();
+    adviceTrigger = event.currentTarget;
+    event.preventDefault();
+  } catch {
+    // The contact section remains available as a fallback.
+  }
+});
+adviceDialog?.querySelector("[data-advice-close]")?.addEventListener("click", () => adviceDialog.close());
+adviceDialog?.addEventListener("click", (event) => {
+  if (event.target !== adviceDialog) return;
+  const box = adviceDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) adviceDialog.close();
+});
+adviceDialog?.addEventListener("close", () => {
+  if (!qrDialog?.open) adviceTrigger?.focus({ preventScroll: true });
+});
+document.querySelector("#advice-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const context = data.get("need") + " · " + data.get("model");
+  adviceDialog.close();
+  if (!openQr(context, adviceTrigger)) window.location.hash = "lien-he";
+});

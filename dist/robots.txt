@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://mana-decal-studio.versatilehost2.chatgpt.site/sitemap.xml
+
