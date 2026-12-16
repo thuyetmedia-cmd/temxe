@@ -20,14 +20,19 @@ window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu
 const folderToggle = document.querySelector("[data-folder-toggle]");
 const coverArt = folderToggle?.closest(".cover-art");
 const decalBurst = document.querySelector("[data-decal-burst]");
+let burstCloseTimer;
 folderToggle?.addEventListener("click", () => {
   const open = folderToggle.getAttribute("aria-expanded") !== "true";
+  window.clearTimeout(burstCloseTimer);
+  coverArt?.classList.toggle("is-closing", false);
   coverArt?.classList.toggle("is-open", open);
+  if (!open && coverArt) {
+    coverArt.classList.add("is-closing");
+    burstCloseTimer = window.setTimeout(() => coverArt.classList.remove("is-closing"), 900);
+  }
   folderToggle.setAttribute("aria-expanded", String(open));
   folderToggle.setAttribute("aria-label", open ? "Thu gọn các mẫu tem" : "Mở các mẫu tem trong folder");
   if (decalBurst) decalBurst.setAttribute("aria-hidden", String(!open));
-  const label = folderToggle.querySelector("span");
-  if (label) label.textContent = open ? "THU GỌN MẪU TEM" : "BẤM ĐỂ XEM MẪU TEM";
 });
 
 const motion = document.querySelector("[data-motion-toggle]");
