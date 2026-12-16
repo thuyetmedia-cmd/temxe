@@ -1,11 +1,13 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { models, styles, imagePath } from "./catalog.mjs";
+import { models, productsFor, imagePath } from "./catalog.mjs";
 
 const dist = resolve("dist");
 const fail = (message) => { throw new Error(message); };
 const pages = ["index.html", "loi-ich.html", ...readdirSync(resolve(dist, "san-pham")).filter((f) => f.endsWith(".html")).map((f) => "san-pham/" + f)];
-if (pages.length !== 65) fail("Expected 65 pages, found " + pages.length);
+const productCount = models.reduce((sum, model) => sum + productsFor(model).length, 0);
+const expectedPages = 2 + models.length + productCount;
+if (pages.length !== expectedPages) fail("Expected " + expectedPages + " pages, found " + pages.length);
 const titles = new Set();
 const canonicals = new Set();
 for (const page of pages) {
@@ -41,9 +43,10 @@ for (const page of pages) {
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
 }
 for (const model of models) {
+  const products = productsFor(model);
   const html = readFileSync(resolve(dist, "san-pham", model.slug + ".html"), "utf8");
-  if ((html.match(/class="product-card"/g) || []).length !== 8) fail("Wrong count: " + model.slug);
-  styles.forEach((_, i) => {
+  if ((html.match(/class="product-card"/g) || []).length !== products.length) fail("Wrong count: " + model.slug);
+  products.forEach((_, i) => {
     const file = resolve(dist, imagePath(model, i));
     if (!existsSync(file) || statSync(file).size < 1000) fail("Invalid image: " + file);
   });
@@ -51,4 +54,4 @@ for (const model of models) {
 const sitemap = readFileSync(resolve(dist, "sitemap.xml"), "utf8");
 if ((sitemap.match(/<loc>/g) || []).length !== pages.length) fail("Sitemap count mismatch");
 for (const canonical of canonicals) if (!sitemap.includes("<loc>" + canonical + "</loc>")) fail("Missing sitemap entry: " + canonical);
-console.log("Verified 65 pages, 56 images, local links, metadata and sitemap.");
+console.log("Verified " + pages.length + " pages, " + productCount + " images, local links, metadata and sitemap.");

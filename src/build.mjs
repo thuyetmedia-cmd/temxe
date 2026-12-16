@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { models, styles, number, productSlug, imagePath } from "./catalog.mjs";
+import { models, styles, productsFor, number, productSlug, imagePath } from "./catalog.mjs";
 
 const base = "https://mana-decal-studio.versatilehost2.chatgpt.site/";
 const dist = resolve("dist");
@@ -9,7 +9,7 @@ const hero = readFileSync("src/hero.html", "utf8");
 const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const modelUrl = (model) => "san-pham/" + model.slug + ".html";
 const productUrl = (model, index) => "san-pham/" + productSlug(model, index) + ".html";
-const productName = (model, index) => "Tem xe " + model.name + " – Mẫu " + number(index);
+const productName = (model, index) => productsFor(model)[index].name;
 const publicPath = (path) => path === "index.html" ? "" : path.replace(/\.html$/, "");
 
 function writePage(path, options) {
@@ -42,28 +42,30 @@ function modelNav(active, root) {
   return '<nav class="model-nav" aria-label="Chọn dòng xe">' + models.map((model) =>
     '<a class="model-tab' + (active.slug === model.slug ? " selected" : "") + '" ' +
     (active.slug === model.slug ? 'aria-current="true" ' : "") + 'href="' + root + modelUrl(model) + '#mau-tem">' +
-    '<span>' + esc(model.name) + '</span><small>8 mẫu</small></a>'
+    '<span>' + esc(model.name) + '</span><small>' + productsFor(model).length + ' mẫu</small></a>'
   ).join("") + "</nav>";
 }
 
 function purchaseLinks(model, index) {
-  const name = esc(model.name + " · Mẫu " + number(index));
+  const name = esc(model.slug === "exciter-155" ? productName(model, index) : model.name + " · Mẫu " + number(index));
   return '<div class="purchase-actions">' +
     '<a class="purchase-file" href="#lien-he" data-qr="Mua file" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua file ' + name + ' qua Zalo">Mua file</a>' +
     '<a class="purchase-tem" href="#lien-he" data-qr="Mua tem" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua tem ' + name + ' qua Zalo">Mua tem</a></div>';
 }
 
 function productCard(model, index, root) {
-  const style = styles[index];
-  const title = "Mẫu " + number(index) + " · " + style.color;
-  return '<article class="product-card"><a class="product-image-link" href="' + root + productUrl(model, index) + '" aria-label="Xem ' + esc(model.name + " " + title) + '">' +
-    '<img src="' + root + imagePath(model, index) + '" width="506" height="335" loading="lazy" alt="' +
-    esc("Minh họa tem xe " + model.name + " " + title) + '">' +
+  const product = productsFor(model)[index];
+  const title = model.slug === "exciter-155" ? product.name : "Mẫu " + number(index) + " · " + product.color;
+  const artClass = model.slug === "exciter-155" ? " exciter-155-art" : "";
+  return '<article class="product-card"><a class="product-image-link' + artClass + '" href="' + root + productUrl(model, index) + '" aria-label="Xem ' + esc(product.name) + '">' +
+    '<img class="' + (model.slug === "exciter-155" ? "exciter-155-art" : "") + '" src="' + root + imagePath(model, index) + '" width="506" height="335" loading="lazy" alt="' +
+    esc("Minh họa " + product.name) + '">' +
     '</a><div class="product-card-copy"><span class="product-model">' + esc(model.maker + " " + model.name) + '</span>' +
     '<h3>' + esc(title) + '</h3>' + purchaseLinks(model, index) + '</div></article>';
 }
 
 function catalog(model, root, home) {
+  const products = productsFor(model);
   const heading = home
     ? '<div class="eyebrow section-eyebrow"><span class="square-mark"></span> DANH MỤC SẢN PHẨM</div><h2 id="catalog-title">MẪU TEM NỔI BẬT</h2>'
     : '<nav class="breadcrumb" aria-label="Đường dẫn"><a href="../index.html">Trang chủ</a><span> / </span><a href="../index.html#mau-tem">Sản phẩm</a><span> / </span><span aria-current="page">' + esc(model.name) + '</span></nav>' +
@@ -71,8 +73,8 @@ function catalog(model, root, home) {
   return '<section id="mau-tem" class="catalog-section grid-field" aria-labelledby="catalog-title"><div class="wrap catalog-inner">' +
     '<div class="catalog-heading">' + heading + '</div>' +
     modelNav(model, root) +
-    '<div class="catalog-subheading"><h2>Tem xe ' + esc(model.name) + '</h2><span>8 mẫu</span></div>' +
-    '<div class="product-grid">' + styles.map((_, i) => productCard(model, i, root)).join("") + '</div>' +
+    '<div class="catalog-subheading"><h2>Tem xe ' + esc(model.name) + '</h2><span>' + products.length + ' mẫu</span></div>' +
+    '<div class="product-grid">' + products.map((_, i) => productCard(model, i, root)).join("") + '</div>' +
     '<p class="catalog-note">Hình ảnh minh họa ý tưởng. Khi nhắn Zalo, bạn có thể gửi tên dòng xe và số mẫu để shop hỗ trợ.</p>' +
     '</div></section>';
 }
@@ -115,25 +117,28 @@ function crumbs(items) {
 }
 
 function collectionSchema(model) {
+  const products = productsFor(model);
   return { "@context": "https://schema.org", "@type": "CollectionPage",
     name: "Tem xe " + model.name, url: base + publicPath(modelUrl(model)),
-    mainEntity: { "@type": "ItemList", numberOfItems: styles.length,
-      itemListElement: styles.map((_, i) => ({ "@type": "ListItem", position: i + 1,
+    mainEntity: { "@type": "ItemList", numberOfItems: products.length,
+      itemListElement: products.map((_, i) => ({ "@type": "ListItem", position: i + 1,
         url: base + publicPath(productUrl(model, i)), name: productName(model, i) })) } };
 }
 
 function productBody(model, index) {
-  const style = styles[index];
-  const related = [1, 2, 3, 4].map((offset) => productCard(model, (index + offset) % styles.length, "../")).join("");
+  const product = productsFor(model)[index];
+  const related = [1, 2, 3, 4].map((offset) => productCard(model, (index + offset) % productsFor(model).length, "../")).join("");
+  const artClass = model.slug === "exciter-155" ? " exciter-155-art" : "";
+  const crumbName = model.slug === "exciter-155" ? product.name : "Mẫu " + number(index);
   return '<section class="product-detail grid-field"><div class="wrap">' +
-    breadcrumb([["Trang chủ", "../index.html"], ["Sản phẩm", "../index.html#mau-tem"], [model.name, model.slug + ".html"], ["Mẫu " + number(index), ""]]) +
-    '<div class="detail-layout"><figure class="detail-photo"><img src="../' + imagePath(model, index) + '" width="506" height="335" alt="' +
-    esc("Minh họa " + productName(model, index) + " phối " + style.color) + '"><figcaption>Hình ảnh minh họa</figcaption></figure>' +
+    breadcrumb([["Trang chủ", "../index.html"], ["Sản phẩm", "../index.html#mau-tem"], [model.name, model.slug + ".html"], [crumbName, ""]]) +
+    '<div class="detail-layout"><figure class="detail-photo"><img class="' + artClass.trim() + '" src="../' + imagePath(model, index) + '" width="506" height="335" alt="' +
+    esc("Minh họa " + product.name) + '"><figcaption>Hình ảnh minh họa</figcaption></figure>' +
     '<div class="detail-copy"><div class="eyebrow section-eyebrow"><span class="square-mark"></span> ' + esc(model.maker + " " + model.name) + '</div>' +
-    '<h1>' + esc(productName(model, index)) + '</h1><p class="detail-color">Phối màu ' + esc(style.color) + '</p><p>' +
-    esc(style.detail) + '</p><p>Đối chiếu đời xe và bề mặt dàn áo trước khi chọn bộ tem.</p>' +
+    '<h1>' + esc(product.name) + '</h1><p class="detail-color">Phối màu ' + esc(product.color) + '</p><p>' +
+    esc(product.detail) + '</p><p>Đối chiếu đời xe và bề mặt dàn áo trước khi chọn bộ tem.</p>' +
     purchaseLinks(model, index) +
-    '<a class="back-link" href="' + model.slug + '.html#mau-tem">Xem đủ 8 mẫu ' + esc(model.name) + '</a></div></div></div></section>' +
+    '<a class="back-link" href="' + model.slug + '.html#mau-tem">Xem đủ ' + productsFor(model).length + ' mẫu ' + esc(model.name) + '</a></div></div></div></section>' +
     '<section class="related-section grid-field"><div class="wrap"><div class="catalog-subheading"><h2>Mẫu khác cho ' +
     esc(model.name) + '</h2></div><div class="product-grid">' + related + '</div></div></section>' + contact("../");
 }
@@ -150,26 +155,27 @@ const homeBody = hero.replace("{{MODEL_OPTIONS}}", models.map((model) =>
 
 mkdirSync(resolve(dist, "san-pham"), { recursive: true });
 writePage("index.html", { title: "ManaDecal - in ấn tạo mẫu tem xe | Tem decal xe máy", bodyClass: "home-page", image: "assets/mana-cover-interactive.webp",
-  description: "Khám phá 56 mẫu tem decal xe máy cho Exciter 150, Exciter 155, Wave 110, Air Blade 160, Winner X 150, Winner 150 và Vario 125 tại Mana Decal.",
+  description: "Khám phá 57 mẫu tem decal xe máy cho Exciter 150, Exciter 155, Wave 110, Air Blade 160, Winner X 150, Winner 150 và Vario 125 tại Mana Decal.",
   body: homeBody, nav: "home", schema: { "@context": "https://schema.org", "@type": "WebSite", name: "Mana Decal", url: base } });
 
 for (const model of models) {
+  const products = productsFor(model);
   writePage(modelUrl(model), {
-    title: "Tem xe " + model.name + " – 8 mẫu phối màu | Mana Decal",
-    description: "Xem 8 mẫu tem decal " + model.maker + " " + model.name + " với các phối màu từ thể thao đến tối giản. Liên hệ Zalo Mana Decal để hỏi mua file hoặc tem.",
+    title: "Tem xe " + model.name + " – " + products.length + " mẫu phối màu | Mana Decal",
+    description: "Xem " + products.length + " mẫu tem decal " + model.maker + " " + model.name + " với các phối màu từ thể thao đến tối giản. Liên hệ Zalo Mana Decal để hỏi mua file hoặc tem.",
     image: imagePath(model, 0), body: catalog(model, "../", false) + ribbonBand() + contact("../"), nav: "products",
     schema: collectionSchema(model)
   });
-  for (let i = 0; i < styles.length; i++) {
+  for (let i = 0; i < products.length; i++) {
     const name = productName(model, i);
-    const description = name + " phối " + styles[i].color.toLowerCase() + ". " + styles[i].detail + " Liên hệ Mana Decal qua Zalo để hỏi mua file hoặc tem.";
+    const description = name + " phối " + products[i].color.toLowerCase() + ". " + products[i].detail + " Liên hệ Mana Decal qua Zalo để hỏi mua file hoặc tem.";
     writePage(productUrl(model, i), {
-      title: name + " · " + styles[i].color + " | Mana Decal", description,
+      title: name + " · " + products[i].color + " | Mana Decal", description,
       image: imagePath(model, i), product: true, body: productBody(model, i), nav: "products",
       schema: [
         { "@context": "https://schema.org", "@type": "Product", name, description,
           image: base + imagePath(model, i), category: "Tem decal xe máy" },
-        crumbs([["Trang chủ", ""], [model.name, modelUrl(model)], ["Mẫu " + number(i), productUrl(model, i)]])
+        crumbs([["Trang chủ", ""], [model.name, modelUrl(model)], [model.slug === "exciter-155" ? name : "Mẫu " + number(i), productUrl(model, i)]])
       ]
     });
   }
@@ -194,7 +200,7 @@ writePage("loi-ich.html", { title: "4 lý do chọn tem ManaDecal và cách ch�
     headline: "4 lý do nên chọn tem ManaDecal", url: base + "loi-ich", inLanguage: "vi" } });
 
 const urls = ["", "loi-ich.html", ...models.map(modelUrl),
-  ...models.flatMap((model) => styles.map((_, i) => productUrl(model, i)))];
+  ...models.flatMap((model) => productsFor(model).map((_, i) => productUrl(model, i)))];
 writeFileSync(resolve(dist, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
   urls.map((url) => "<url><loc>" + base + publicPath(url) + "</loc></url>").join("") + "</urlset>\n");
 writeFileSync(resolve(dist, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n");
