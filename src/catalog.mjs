@@ -43,12 +43,21 @@ const exciter155Products = [
   { name: "Tem xe Exciter 155 arai xanh hoa đào", color: "Xanh hoa đào", detail: "Nền sáng phối xanh pastel và họa tiết hoa đào." }
 ];
 
+const airBlade160Products = [
+  { name: "Tem xe Air Blade 160 Spoon xanh vàng", color: "Spoon xanh vàng", detail: "Mẫu tem Spoon phối xanh vàng theo ảnh sản phẩm." },
+  { name: "Tem xe Air Blade 160 Rosi", color: "Rosi", detail: "Mẫu tem Rosi theo ảnh sản phẩm." },
+  { name: "Tem xe Air Blade 160 Rust-Eze", color: "Rust-Eze", detail: "Mẫu tem Rust-Eze theo ảnh sản phẩm." }
+];
+
 export const productsFor = (model) => model.slug === "exciter-150"
   ? exciter150Products
   : model.slug === "exciter-155"
     ? exciter155Products
-    : styles.map((style, index) => ({ ...style, name: "Tem xe " + model.name + " – Mẫu " + String(index + 1).padStart(2, "0") }));
+    : model.slug === "air-blade-160"
+      ? airBlade160Products
+      : styles.map((style, index) => ({ ...style, name: "Tem xe " + model.name + " – Mẫu " + String(index + 1).padStart(2, "0") }));
 
 export const number = (index) => String(index + 1).padStart(2, "0");
 export const productSlug = (model, index) => model.slug + "-" + number(index);
-export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) + (model.slug === "exciter-150" ? ".png" : ".jpg");
+export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) +
+  (model.slug === "exciter-150" ? ".png" : model.slug === "air-blade-160" ? ".webp" : ".jpg");
