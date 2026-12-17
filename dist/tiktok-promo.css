@@ -150,6 +150,7 @@
 .promo-page .tiktok-qr-card img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   border-radius: 14px;
