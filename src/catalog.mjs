@@ -49,15 +49,31 @@ const airBlade160Products = [
   { name: "Tem xe Air Blade 160 Rust-Eze", color: "Rust-Eze", detail: "Mẫu tem Rust-Eze theo ảnh sản phẩm." }
 ];
 
+const wave110Products = [
+  { name: "tem wave 110 chu Alpha cam xanh", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 chu S đỏ đen", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 dragon ball", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 họa tiết lửa cháy", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 redbull", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 sonic hồng", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 sóng biển", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 toy story", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 xanh green", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 xanh trắng", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." },
+  { name: "tem wave 110 đỏ đen", color: "Theo ảnh", detail: "Mẫu tem Wave 110 theo hình ảnh sản phẩm." }
+];
+
 export const productsFor = (model) => model.slug === "exciter-150"
   ? exciter150Products
   : model.slug === "exciter-155"
     ? exciter155Products
     : model.slug === "air-blade-160"
       ? airBlade160Products
+      : model.slug === "wave-110"
+        ? wave110Products
       : styles.map((style, index) => ({ ...style, name: "Tem xe " + model.name + " – Mẫu " + String(index + 1).padStart(2, "0") }));
 
 export const number = (index) => String(index + 1).padStart(2, "0");
 export const productSlug = (model, index) => model.slug + "-" + number(index);
 export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) +
-  (model.slug === "exciter-150" ? ".png" : model.slug === "air-blade-160" ? ".webp" : ".jpg");
+  (model.slug === "exciter-150" ? ".png" : model.slug === "air-blade-160" || model.slug === "wave-110" ? ".webp" : ".jpg");

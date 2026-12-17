@@ -11,7 +11,7 @@ const modelUrl = (model) => "san-pham/" + model.slug + ".html";
 const productUrl = (model, index) => "san-pham/" + productSlug(model, index) + ".html";
 const productName = (model, index) => productsFor(model)[index].name;
 const publicPath = (path) => path === "index.html" ? "" : path.replace(/\.html$/, "");
-const hasNamedProducts = (model) => model.slug === "exciter-150" || model.slug === "exciter-155" || model.slug === "air-blade-160";
+const hasNamedProducts = (model) => model.slug === "exciter-150" || model.slug === "exciter-155" || model.slug === "air-blade-160" || model.slug === "wave-110";
 
 function writePage(path, options) {
   const root = path.includes("/") ? "../" : "";
