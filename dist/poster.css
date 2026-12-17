@@ -60,7 +60,8 @@
   aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #f7ffe7;
   border-radius: clamp(8px, 1vw, 16px); background: #10150a;
   box-shadow: 0 12px 30px #000b, 0 0 24px #c4f33c70;
-  opacity: 0; filter: blur(4px); transform: translate(-50%, -50%) scale(.12) rotate(-8deg);
+  opacity: 0; filter: blur(4px);
+  transform: translate(-50%, -50%) scale(.12) rotate(calc(var(--burst-rotation, 0deg) - 8deg));
   transition: left 1.22s cubic-bezier(.4,0,.2,1), top 1.22s cubic-bezier(.4,0,.2,1),
     transform 1.22s cubic-bezier(.4,0,.2,1), opacity .4s ease, filter .62s ease;
 }
@@ -71,37 +72,59 @@
   animation: decal-burst-launch 1.22s cubic-bezier(.4,0,.2,1) both;
 }
 /* Style 1: a tight rising fan. */
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(1) { left: 31%; top: 36%; --burst-rotation: -16deg; z-index: 1; }
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(2) { left: 42%; top: 28%; --burst-rotation: -7deg; z-index: 3; }
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(3) { left: 54%; top: 24%; --burst-rotation: 6deg; z-index: 5; }
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(4) { left: 66%; top: 31%; --burst-rotation: 17deg; z-index: 2; }
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(5) { left: 39%; top: 43%; --burst-rotation: -10deg; z-index: 6; }
-.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(6) { left: 61%; top: 41%; --burst-rotation: 10deg; z-index: 4; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(1) { --burst-rotation: -16deg; z-index: 1; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(2) { --burst-rotation: -7deg; z-index: 3; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(3) { --burst-rotation: 6deg; z-index: 5; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(4) { --burst-rotation: 17deg; z-index: 2; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(5) { --burst-rotation: -10deg; z-index: 6; }
+.home-page .cover-art.burst-style-1 .decal-burst img:nth-child(6) { --burst-rotation: 10deg; z-index: 4; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(1) { left: 31%; top: 36%; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(2) { left: 42%; top: 28%; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(3) { left: 54%; top: 24%; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(4) { left: 66%; top: 31%; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(5) { left: 39%; top: 43%; }
+.home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(6) { left: 61%; top: 41%; }
 /* Style 2: an angled, playful stack. */
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(1) { left: 29%; top: 34%; --burst-rotation: -19deg; z-index: 2; }
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(2) { left: 41%; top: 41%; --burst-rotation: -9deg; z-index: 5; }
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(3) { left: 53%; top: 29%; --burst-rotation: 8deg; z-index: 3; }
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(4) { left: 67%; top: 25%; --burst-rotation: 18deg; z-index: 1; }
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(5) { left: 39%; top: 26%; --burst-rotation: -4deg; z-index: 4; }
-.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(6) { left: 62%; top: 42%; --burst-rotation: 12deg; z-index: 6; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(1) { --burst-rotation: -19deg; z-index: 2; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(2) { --burst-rotation: -9deg; z-index: 5; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(3) { --burst-rotation: 8deg; z-index: 3; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(4) { --burst-rotation: 18deg; z-index: 1; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(5) { --burst-rotation: -4deg; z-index: 4; }
+.home-page .cover-art.burst-style-2 .decal-burst img:nth-child(6) { --burst-rotation: 12deg; z-index: 6; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(1) { left: 29%; top: 34%; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(2) { left: 41%; top: 41%; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(3) { left: 53%; top: 29%; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(4) { left: 67%; top: 25%; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(5) { left: 39%; top: 26%; }
+.home-page .cover-art.burst-style-2.is-open .decal-burst img:nth-child(6) { left: 62%; top: 42%; }
 /* Style 3: a loose upward spiral. */
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(1) { left: 32%; top: 42%; --burst-rotation: -20deg; z-index: 2; }
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(2) { left: 43%; top: 31%; --burst-rotation: -8deg; z-index: 4; }
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(3) { left: 57%; top: 24%; --burst-rotation: 7deg; z-index: 1; }
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(4) { left: 68%; top: 35%; --burst-rotation: 19deg; z-index: 5; }
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(5) { left: 39%; top: 23%; --burst-rotation: 13deg; z-index: 3; }
-.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(6) { left: 57%; top: 43%; --burst-rotation: -12deg; z-index: 6; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(1) { --burst-rotation: -20deg; z-index: 2; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(2) { --burst-rotation: -8deg; z-index: 4; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(3) { --burst-rotation: 7deg; z-index: 1; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(4) { --burst-rotation: 19deg; z-index: 5; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(5) { --burst-rotation: 13deg; z-index: 3; }
+.home-page .cover-art.burst-style-3 .decal-burst img:nth-child(6) { --burst-rotation: -12deg; z-index: 6; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(1) { left: 32%; top: 42%; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(2) { left: 43%; top: 31%; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(3) { left: 57%; top: 24%; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(4) { left: 68%; top: 35%; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(5) { left: 39%; top: 23%; }
+.home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(6) { left: 57%; top: 43%; }
 .home-page .cover-art.is-reburst .decal-burst img { animation: decal-repulse .52s ease-in-out; }
 .home-page .decal-burst img:nth-child(2), .home-page .decal-burst img:nth-child(5) { transition-delay: .05s; animation-delay: .05s; }
 .home-page .decal-burst img:nth-child(3), .home-page .decal-burst img:nth-child(6) { transition-delay: .10s; animation-delay: .10s; }
 .home-page .decal-burst img:nth-child(4) { transition-delay: .15s; animation-delay: .15s; }
-.home-page .cover-art.is-closing .decal-burst img { transition-duration: .62s; transition-timing-function: cubic-bezier(.65,0,.84,.35); }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(1) { transition-delay: .10s; }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(2) { transition-delay: .08s; }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(3) { transition-delay: .06s; }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(4) { transition-delay: .04s; }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(5) { transition-delay: .02s; }
-.home-page .cover-art.is-closing .decal-burst img:nth-child(6) { transition-delay: 0s; }
+.home-page .cover-art.is-closing .decal-burst img {
+  transition-duration: 1.04s;
+  transition-timing-function: cubic-bezier(.4,0,.2,1);
+  animation: decal-burst-collapse .9s cubic-bezier(.4,0,.2,1) both;
+}
+.home-page .cover-art.is-closing .decal-burst img:nth-child(1) { transition-delay: .12s; animation-delay: .12s; }
+.home-page .cover-art.is-closing .decal-burst img:nth-child(2) { transition-delay: .10s; animation-delay: .10s; }
+.home-page .cover-art.is-closing .decal-burst img:nth-child(3) { transition-delay: .08s; animation-delay: .08s; }
+.home-page .cover-art.is-closing .decal-burst img:nth-child(4) { transition-delay: .05s; animation-delay: .05s; }
+.home-page .cover-art.is-closing .decal-burst img:nth-child(5) { transition-delay: .03s; animation-delay: .03s; }
+.home-page .cover-art.is-closing .decal-burst img:nth-child(6) { transition-delay: 0s; animation-delay: 0s; }
 @keyframes cover-brand-shine {
   0%, 18% { left: -32%; opacity: 0; }
   35% { opacity: .8; }
@@ -137,6 +160,26 @@
   }
   82% { transform: translate(-50%, -50%) scale(.99) rotate(calc(var(--burst-rotation, 0deg) - 1deg)); }
   100% { transform: translate(-50%, -50%) scale(1) rotate(var(--burst-rotation, 0deg)); }
+}
+@keyframes decal-burst-collapse {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%) scale(1) rotate(var(--burst-rotation, 0deg));
+  }
+  46% {
+    opacity: .96;
+    transform: translate(-50%, -50%) scale(1.025) rotate(calc(var(--burst-rotation, 0deg) + 2deg));
+  }
+  78% {
+    opacity: .7;
+    transform: translate(-50%, -50%) scale(.82) rotate(calc(var(--burst-rotation, 0deg) - 2deg));
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate(-50%, -50%) scale(.12) rotate(calc(var(--burst-rotation, 0deg) - 8deg));
+  }
 }
 .cover-caption {
   background: linear-gradient(110deg, #241514, #421b16);
@@ -219,11 +262,13 @@
   .home-page .folder-trigger, .home-page .folder-trigger::before,
   .home-page .cover-art.is-reburst .decal-burst img { animation: none; }
   .home-page .decal-burst img, .home-page .folder-trigger svg { transition: none; }
-  .home-page .cover-art.is-open .decal-burst img { animation: none; }
+  .home-page .cover-art.is-open .decal-burst img,
+  .home-page .cover-art.is-closing .decal-burst img { animation: none; }
 }
 .home-page.motion-paused .cover-brand-overlay::after, .home-page.motion-paused .cover-brand-name .brand-letter,
 .home-page.motion-paused .cover-brand-design .brand-letter, .home-page.motion-paused .folder-trigger,
 .home-page.motion-paused .folder-trigger::before,
 .home-page.motion-paused .cover-art.is-reburst .decal-burst img { animation: none; }
 .home-page.motion-paused .decal-burst img, .home-page.motion-paused .folder-trigger svg { transition: none; }
-.home-page.motion-paused .cover-art.is-open .decal-burst img { animation: none; }
+.home-page.motion-paused .cover-art.is-open .decal-burst img,
+.home-page.motion-paused .cover-art.is-closing .decal-burst img { animation: none; }
