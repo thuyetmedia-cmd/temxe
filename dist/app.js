@@ -82,7 +82,7 @@ function triggerDecalBurst() {
     setBurstOpen(false);
     coverArt.classList.add("is-closing");
     burstResetTimer = window.setTimeout(() => coverArt.classList.remove("is-closing"), 1250);
-  }, 1750);
+  }, 2700);
 }
 coverArt?.addEventListener("click", triggerDecalBurst);
 
