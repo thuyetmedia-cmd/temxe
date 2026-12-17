@@ -60,11 +60,16 @@
   aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #f7ffe7;
   border-radius: clamp(8px, 1vw, 16px); background: #10150a;
   box-shadow: 0 12px 30px #000b, 0 0 24px #c4f33c70;
-  opacity: 0; transform: translate(-50%, -50%) scale(.12) rotate(0deg);
-  transition: left .76s cubic-bezier(.16,.8,.24,1), top .76s cubic-bezier(.16,.8,.24,1),
-    transform .78s cubic-bezier(.16,.8,.24,1), opacity .28s ease;
+  opacity: 0; filter: blur(4px); transform: translate(-50%, -50%) scale(.12) rotate(-8deg);
+  transition: left 1.08s cubic-bezier(.16,1,.3,1), top 1.08s cubic-bezier(.16,1,.3,1),
+    transform 1.08s cubic-bezier(.16,1,.3,1), opacity .38s ease, filter .58s ease;
 }
-.home-page .cover-art.is-open .decal-burst img { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--burst-rotation, 0deg)); }
+.home-page .cover-art.is-open .decal-burst img {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%) scale(1) rotate(var(--burst-rotation, 0deg));
+  animation: decal-burst-launch 1.08s cubic-bezier(.16,1,.3,1) both;
+}
 /* Style 1: a tight rising fan. */
 .home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(1) { left: 31%; top: 36%; --burst-rotation: -16deg; z-index: 1; }
 .home-page .cover-art.burst-style-1.is-open .decal-burst img:nth-child(2) { left: 42%; top: 28%; --burst-rotation: -7deg; z-index: 3; }
@@ -87,9 +92,9 @@
 .home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(5) { left: 39%; top: 23%; --burst-rotation: 13deg; z-index: 3; }
 .home-page .cover-art.burst-style-3.is-open .decal-burst img:nth-child(6) { left: 57%; top: 43%; --burst-rotation: -12deg; z-index: 6; }
 .home-page .cover-art.is-reburst .decal-burst img { animation: decal-repulse .52s ease-in-out; }
-.home-page .decal-burst img:nth-child(2), .home-page .decal-burst img:nth-child(5) { transition-delay: .05s; }
-.home-page .decal-burst img:nth-child(3), .home-page .decal-burst img:nth-child(6) { transition-delay: .10s; }
-.home-page .decal-burst img:nth-child(4) { transition-delay: .15s; }
+.home-page .decal-burst img:nth-child(2), .home-page .decal-burst img:nth-child(5) { transition-delay: .05s; animation-delay: .05s; }
+.home-page .decal-burst img:nth-child(3), .home-page .decal-burst img:nth-child(6) { transition-delay: .10s; animation-delay: .10s; }
+.home-page .decal-burst img:nth-child(4) { transition-delay: .15s; animation-delay: .15s; }
 .home-page .cover-art.is-closing .decal-burst img { transition-duration: .62s; transition-timing-function: cubic-bezier(.65,0,.84,.35); }
 .home-page .cover-art.is-closing .decal-burst img:nth-child(1) { transition-delay: .10s; }
 .home-page .cover-art.is-closing .decal-burst img:nth-child(2) { transition-delay: .08s; }
@@ -118,6 +123,20 @@
 @keyframes decal-repulse {
   0%, 100% { scale: 1; filter: brightness(1); }
   50% { scale: 1.09; filter: brightness(1.28) saturate(1.16); }
+}
+@keyframes decal-burst-launch {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate(-50%, -50%) scale(.12) rotate(calc(var(--burst-rotation, 0deg) - 8deg));
+  }
+  58% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%) scale(1.035) rotate(calc(var(--burst-rotation, 0deg) + 2deg));
+  }
+  82% { transform: translate(-50%, -50%) scale(.99) rotate(calc(var(--burst-rotation, 0deg) - 1deg)); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(var(--burst-rotation, 0deg)); }
 }
 .cover-caption {
   background: linear-gradient(110deg, #241514, #421b16);
@@ -200,9 +219,11 @@
   .home-page .folder-trigger, .home-page .folder-trigger::before,
   .home-page .cover-art.is-reburst .decal-burst img { animation: none; }
   .home-page .decal-burst img, .home-page .folder-trigger svg { transition: none; }
+  .home-page .cover-art.is-open .decal-burst img { animation: none; }
 }
 .home-page.motion-paused .cover-brand-overlay::after, .home-page.motion-paused .cover-brand-name .brand-letter,
 .home-page.motion-paused .cover-brand-design .brand-letter, .home-page.motion-paused .folder-trigger,
 .home-page.motion-paused .folder-trigger::before,
 .home-page.motion-paused .cover-art.is-reburst .decal-burst img { animation: none; }
 .home-page.motion-paused .decal-burst img, .home-page.motion-paused .folder-trigger svg { transition: none; }
+.home-page.motion-paused .cover-art.is-open .decal-burst img { animation: none; }
