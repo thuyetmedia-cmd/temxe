@@ -50,6 +50,12 @@ const decalBurst = document.querySelector("[data-decal-burst]");
 let burstCloseTimer;
 let burstResetTimer;
 let burstPulseTimer;
+let burstStyleIndex = 0;
+function nextBurstStyle() {
+  burstStyleIndex = burstStyleIndex % 3 + 1;
+  coverArt.classList.remove("burst-style-1", "burst-style-2", "burst-style-3");
+  coverArt.classList.add("burst-style-" + burstStyleIndex);
+}
 function setBurstOpen(open) {
   coverArt?.classList.toggle("is-open", open);
   folderToggle?.setAttribute("aria-expanded", String(open));
@@ -57,11 +63,13 @@ function setBurstOpen(open) {
 }
 function triggerDecalBurst() {
   if (!coverArt || !folderToggle) return;
+  const alreadyOpen = coverArt.classList.contains("is-open");
   window.clearTimeout(burstCloseTimer);
   window.clearTimeout(burstResetTimer);
   window.clearTimeout(burstPulseTimer);
-  coverArt?.classList.toggle("is-closing", false);
-  if (coverArt.classList.contains("is-open")) {
+  coverArt.classList.remove("is-closing");
+  nextBurstStyle();
+  if (alreadyOpen) {
     coverArt.classList.remove("is-reburst");
     void coverArt.offsetWidth;
     coverArt.classList.add("is-reburst");
@@ -74,7 +82,7 @@ function triggerDecalBurst() {
     setBurstOpen(false);
     coverArt.classList.add("is-closing");
     burstResetTimer = window.setTimeout(() => coverArt.classList.remove("is-closing"), 900);
-  }, 600);
+  }, 1750);
 }
 coverArt?.addEventListener("click", triggerDecalBurst);
 
