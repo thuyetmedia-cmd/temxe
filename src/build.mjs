@@ -11,6 +11,7 @@ const modelUrl = (model) => "san-pham/" + model.slug + ".html";
 const productUrl = (model, index) => "san-pham/" + productSlug(model, index) + ".html";
 const productName = (model, index) => productsFor(model)[index].name;
 const publicPath = (path) => path === "index.html" ? "" : path.replace(/\.html$/, "");
+const hasNamedProducts = (model) => model.slug === "exciter-150" || model.slug === "exciter-155";
 
 function writePage(path, options) {
   const root = path.includes("/") ? "../" : "";
@@ -47,7 +48,7 @@ function modelNav(active, root) {
 }
 
 function purchaseLinks(model, index) {
-  const name = esc(model.slug === "exciter-155" ? productName(model, index) : model.name + " · Mẫu " + number(index));
+  const name = esc(hasNamedProducts(model) ? productName(model, index) : model.name + " · Mẫu " + number(index));
   return '<div class="purchase-actions">' +
     '<a class="purchase-file" href="#lien-he" data-qr="Mua file" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua file ' + name + ' qua Zalo">Mua file</a>' +
     '<a class="purchase-tem" href="#lien-he" data-qr="Mua tem" data-product="' + name + '" aria-haspopup="dialog" aria-controls="qr-zalo" aria-label="Mua tem ' + name + ' qua Zalo">Mua tem</a></div>';
@@ -55,10 +56,10 @@ function purchaseLinks(model, index) {
 
 function productCard(model, index, root) {
   const product = productsFor(model)[index];
-  const title = model.slug === "exciter-155" ? product.name : "Mẫu " + number(index) + " · " + product.color;
-  const artClass = model.slug === "exciter-155" ? " exciter-155-art" : "";
+  const title = hasNamedProducts(model) ? product.name : "Mẫu " + number(index) + " · " + product.color;
+  const artClass = hasNamedProducts(model) ? " product-art" : "";
   return '<article class="product-card"><a class="product-image-link' + artClass + '" href="' + root + productUrl(model, index) + '" aria-label="Xem ' + esc(product.name) + '">' +
-    '<img class="' + (model.slug === "exciter-155" ? "exciter-155-art" : "") + '" src="' + root + imagePath(model, index) + '" width="506" height="335" loading="lazy" alt="' +
+    '<img class="' + (hasNamedProducts(model) ? "product-art" : "") + '" src="' + root + imagePath(model, index) + '" width="506" height="335" loading="lazy" alt="' +
     esc("Minh họa " + product.name) + '">' +
     '</a><div class="product-card-copy"><span class="product-model">' + esc(model.maker + " " + model.name) + '</span>' +
     '<h3>' + esc(title) + '</h3>' + purchaseLinks(model, index) + '</div></article>';
@@ -128,8 +129,8 @@ function collectionSchema(model) {
 function productBody(model, index) {
   const product = productsFor(model)[index];
   const related = [1, 2, 3, 4].map((offset) => productCard(model, (index + offset) % productsFor(model).length, "../")).join("");
-  const artClass = model.slug === "exciter-155" ? " exciter-155-art" : "";
-  const crumbName = model.slug === "exciter-155" ? product.name : "Mẫu " + number(index);
+  const artClass = hasNamedProducts(model) ? " product-art" : "";
+  const crumbName = hasNamedProducts(model) ? product.name : "Mẫu " + number(index);
   return '<section class="product-detail grid-field"><div class="wrap">' +
     breadcrumb([["Trang chủ", "../index.html"], ["Sản phẩm", "../index.html#mau-tem"], [model.name, model.slug + ".html"], [crumbName, ""]]) +
     '<div class="detail-layout"><figure class="detail-photo"><img class="' + artClass.trim() + '" src="../' + imagePath(model, index) + '" width="506" height="335" alt="' +
@@ -175,7 +176,7 @@ for (const model of models) {
       schema: [
         { "@context": "https://schema.org", "@type": "Product", name, description,
           image: base + imagePath(model, i), category: "Tem decal xe máy" },
-        crumbs([["Trang chủ", ""], [model.name, modelUrl(model)], [model.slug === "exciter-155" ? name : "Mẫu " + number(i), productUrl(model, i)]])
+        crumbs([["Trang chủ", ""], [model.name, modelUrl(model)], [hasNamedProducts(model) ? name : "Mẫu " + number(i), productUrl(model, i)]])
       ]
     });
   }

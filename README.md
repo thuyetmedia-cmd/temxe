@@ -1,6 +1,6 @@
 # Mana Decal
 
-Website tem xe máy gồm 7 dòng xe và 56 mẫu minh họa.
+Website tem xe máy gồm 7 dòng xe và 58 mẫu minh họa.
 
 ## Chạy trên máy
 
@@ -13,7 +13,7 @@ Mở http://localhost:8000.
 ## Tùy chỉnh
 
 - Tên dòng xe và phối màu nằm trong src/catalog.mjs.
-- Ảnh mẫu nằm trong dist/assets/products/{dong-xe}/01.jpg đến 08.jpg.
+- Ảnh mẫu nằm trong dist/assets/products/{dong-xe}/; Exciter 150 dùng PNG, các dòng còn lại dùng JPG.
 - Logo, ảnh thương hiệu và mã QR nằm trong dist/assets.
 - Nội dung trang được tạo bởi src/build.mjs và src/shell.html. Sau khi sửa, chạy lại lệnh build và verify.
 - Giao diện dùng dist/style.css, dist/catalog.css và dist/brand.css.

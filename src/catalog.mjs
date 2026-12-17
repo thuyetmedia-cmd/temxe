@@ -19,6 +19,18 @@ export const styles = [
   { color: "Trắng đen", detail: "Đường sọc trắng đen gọn gàng cho phong cách tối giản." }
 ];
 
+const exciter150Products = [
+  { name: "Tem xe Exciter 155 arai hoa đào xanh GP", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 arai xanh", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 arai lửa đỏ đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 technology", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 samurai xanh đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 REDBULL tem đấu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 redbull  xam đỏ vàng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 REDBULL đen gray", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 155 lửa XANH trắng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." }
+];
+
 const exciter155Products = [
   { name: "Tem xe Exciter 155 hoa đào", color: "Đen vàng hoa đào", detail: "Nền đen phối họa tiết vàng và hoa đào theo hình sản phẩm." },
   { name: "Tem xe Exciter 155 arai xanh xam", color: "Xám xanh", detail: "Họa tiết Arai phối tông xám và xanh theo mẫu." },
@@ -31,10 +43,12 @@ const exciter155Products = [
   { name: "Tem xe Exciter 155 arai xanh hoa đào", color: "Xanh hoa đào", detail: "Nền sáng phối xanh pastel và họa tiết hoa đào." }
 ];
 
-export const productsFor = (model) => model.slug === "exciter-155"
-  ? exciter155Products
-  : styles.map((style, index) => ({ ...style, name: "Tem xe " + model.name + " – Mẫu " + String(index + 1).padStart(2, "0") }));
+export const productsFor = (model) => model.slug === "exciter-150"
+  ? exciter150Products
+  : model.slug === "exciter-155"
+    ? exciter155Products
+    : styles.map((style, index) => ({ ...style, name: "Tem xe " + model.name + " – Mẫu " + String(index + 1).padStart(2, "0") }));
 
 export const number = (index) => String(index + 1).padStart(2, "0");
 export const productSlug = (model, index) => model.slug + "-" + number(index);
-export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) + ".jpg";
+export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) + (model.slug === "exciter-150" ? ".png" : ".jpg");

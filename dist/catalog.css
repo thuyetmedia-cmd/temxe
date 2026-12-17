@@ -71,7 +71,7 @@
 .product-card:hover, .product-card:focus-within { transform: translateY(-3px); box-shadow: 0 8px 0 #242334; }
 .product-card > a { display: block; height: 100%; }
 .product-card img { display: block; width: 100%; height: auto; aspect-ratio: 506/335; object-fit: cover; background: #242529; }
-.product-card img.exciter-155-art { aspect-ratio: 1; object-fit: contain; }
+.product-card img.product-art { aspect-ratio: 1; object-fit: contain; }
 .product-card-copy { padding: 13px 15px 15px; }
 .product-model { color: #575565; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .product-card h3 { color: #272244; font-size: clamp(17px, 1.55vw, 23px); letter-spacing: -.04em; line-height: 1.25; margin: 4px 0 8px; }
