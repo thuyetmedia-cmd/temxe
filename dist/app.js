@@ -17,6 +17,33 @@ menu?.addEventListener("click", () => {
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
 
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeIcon = themeToggle?.querySelector("use");
+const themeLabel = themeToggle?.querySelector("[data-theme-label]");
+function setTheme(theme, persist = false) {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+  const targetTheme = nextTheme === "dark" ? "light" : "dark";
+  themeIcon?.setAttribute("href", targetTheme === "dark" ? "#moon" : "#sun");
+  if (themeLabel) themeLabel.textContent = targetTheme === "dark" ? "Tối" : "Sáng";
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
+    themeToggle.setAttribute("aria-label", "Chuyển sang giao diện " + (targetTheme === "dark" ? "tối" : "sáng"));
+    themeToggle.setAttribute("title", "Chuyển sang giao diện " + (targetTheme === "dark" ? "tối" : "sáng"));
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#0b110c" : "#f4f9ef");
+  if (persist) {
+    try { localStorage.setItem("mana-theme", nextTheme); } catch {}
+  }
+}
+const initialTheme = ["light", "dark"].includes(document.documentElement.dataset.theme)
+  ? document.documentElement.dataset.theme
+  : document.body.classList.contains("promo-page") ? "dark" : "light";
+setTheme(initialTheme);
+themeToggle?.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
 const folderToggle = document.querySelector("[data-folder-toggle]");
 const coverArt = folderToggle?.closest(".cover-art");
 const decalBurst = document.querySelector("[data-decal-burst]");

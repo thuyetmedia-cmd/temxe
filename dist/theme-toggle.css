@@ -1,0 +1,258 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #b8cfae;
+  border-radius: 999px;
+  color: #29452b;
+  background: #f4f9ef;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+.theme-toggle:hover { transform: translateY(-1px); background: #e7f2de; border-color: #79a44c; }
+.theme-toggle .line-icon { width: 18px; height: 18px; }
+.promo-page .theme-toggle {
+  color: #e8f0e2;
+  border-color: #4b633e;
+  background: #101a10;
+}
+.promo-page .theme-toggle:hover { color: #d7ff00; border-color: #8bb62a; background: #182513; }
+@media (max-width: 1050px) {
+  .theme-toggle { width: 42px; padding-inline: 0; }
+  .theme-toggle [data-theme-label] { display: none; }
+}
+@media (max-width: 760px) {
+  .theme-toggle { order: 1; flex: 0 0 40px; width: 40px; min-height: 40px; height: 40px; }
+  .header-cta { order: 2; }
+  .menu-toggle { order: 3; }
+}
+
+/* Dark theme for the home, catalog, detail and benefits pages. */
+html[data-theme="dark"] :is(body.inner-page, body.home-page) {
+  color-scheme: dark;
+  --page-ink: #edf4e8;
+  --page-green: #d0ff43;
+  --page-muted: #c0cdbc;
+  --page-border: #405637;
+  color: #edf4e8;
+  background: #0b110c;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .site-header,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .footer {
+  color: #edf4e9;
+  background: #0a100b;
+  border-color: #2f4028;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-name,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a { color: #d7e0d2; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-name span,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .footer-brand,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a:hover,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a.active { color: #d0ff43; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a.active::after { background: #b8f500; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .header-cta,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-primary,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-open {
+  color: #101705;
+  border-color: #b8f500;
+  background: #b8f500;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .header-cta:hover,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-primary:hover,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-open:hover { background: #d0ff43; border-color: #d0ff43; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .theme-toggle {
+  color: #e8f0e2;
+  border-color: #4b633e;
+  background: #101a10;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .theme-toggle:hover { color: #d0ff43; border-color: #8bb62a; background: #182513; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .grid-field {
+  color: #eff6e9;
+  background-color: #111a12;
+  background-image: linear-gradient(to right, #a9e33720 1px, transparent 1px),
+    linear-gradient(to bottom, #a9e33720 1px, transparent 1px),
+    radial-gradient(circle at 0 0, #b8f54655 2px, transparent 3px);
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-heading h1,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-heading h2,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefits-heading h1,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide h2,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .teaser-inner h2,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .detail-copy h1,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .product-card h3,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-subheading h2,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefit-card h3,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-contact h2 { color: #d0ff43; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .section-eyebrow,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-kicker { color: #c3e99a; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .square-mark,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-kicker span { background: #b8f500; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-heading p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefits-heading p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .teaser-inner p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-note,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .catalog-subheading > span,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .breadcrumb,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .detail-copy p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .product-model,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .detail-photo figcaption,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-contact p,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .zalo-code figcaption { color: #c0cdbc; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .breadcrumb a,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .back-link,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .guide-links a,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .detail-copy .detail-color,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide h3,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide summary { color: #c5fa54; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .breadcrumb [aria-current] { color: #f0f5ed; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .model-tab {
+  color: #eef5e8;
+  border-color: #41533a;
+  background: #1a251a;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .model-tab small { color: #b8c9ad; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .model-tab:hover { border-color: #b8f500; color: #d0ff43; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .model-tab.selected { background: #b8f500; border-color: #b8f500; color: #101705; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .product-card,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .detail-photo {
+  color: #eef5e8;
+  border-color: #3d5232;
+  background: #1a241a;
+  box-shadow: 0 4px 0 #273c1c;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .product-card:hover,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .product-card:focus-within { box-shadow: 0 7px 0 #334d22; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .purchase-file {
+  color: #101705;
+  background: #b8f500;
+  border-color: #b8f500 !important;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .purchase-tem {
+  color: #d0ff43;
+  background: #273b1b;
+  border-color: #55723a !important;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefit-card {
+  color: #172009;
+  border-color: #283e10;
+  background: #b8f500;
+  box-shadow: 0 5px 0 #4e6818;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefit-card h3 { color: #172009; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefit-number { color: #d0ff43; background: #1b2b10; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide { color: #eff6e9; background: #152015; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .guide-links a,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .seo-guide details,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .related-section,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .benefit-teaser { border-color: #40523a; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-contact {
+  color: #f1f6ed;
+  border-top-color: #b8f500;
+  background: linear-gradient(115deg, #101810, #21351a 65%, #101810);
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-secondary {
+  color: #eff6e9;
+  border-color: #68804f;
+  background: transparent;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .brand-secondary:hover { background: #263719; border-color: #b8f500; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .button-dark { color: #f3f8ee; background: #192719; border-color: #536b42; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .footer,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .motion-toggle { color: #c9d8c0; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .motion-toggle { border-color: #425535; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-dialog {
+  color: #f1f6ed;
+  background: #172217;
+  border-color: #516d3d;
+  box-shadow: 0 18px 65px #0009;
+}
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-close { color: #e9f5de; background: #233321; border-color: #4c633e; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-kicker,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-dialog h2,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-phone { color: #d0ff43; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) #qr-context,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .qr-instruction { color: #c2d0ba; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav { background: #101a10; border-color: #405637; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a,
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .main-nav a.active { color: #eef5e8; }
+html[data-theme="dark"] :is(body.inner-page, body.home-page) .menu-toggle { color: #eef5e8; background: #172317; border-color: #405637; }
+html[data-theme="dark"] body.home-page .cover-caption {
+  color: #f4f8ef;
+  border-bottom-color: #b8f500;
+  background: linear-gradient(110deg, #101810, #1a2a10);
+}
+html[data-theme="dark"] body.home-page .cover-caption h1 { color: #f4f8ef; }
+html[data-theme="dark"] body.home-page .cover-caption p { color: #c5d4ba; }
+html[data-theme="dark"] body.home-page .poster-primary { color: #101705; background: #b8f500; border-color: #b8f500 !important; }
+html[data-theme="dark"] body.home-page .poster-secondary { color: #eff6e9; background: transparent; border-color: #68804f; }
+
+/* Light theme for the normally dark TikTok offer page. */
+html[data-theme="light"] body.promo-page {
+  color-scheme: light;
+  --promo-ink: #243423;
+  --promo-muted: #53664e;
+  --promo-lime: #5c8d18;
+  --promo-green: #73a632;
+  color: var(--promo-ink);
+  background: #f4f8f0;
+}
+html[data-theme="light"] body.promo-page .site-header,
+html[data-theme="light"] body.promo-page .footer { color: #203123; background: #fff; border-color: #c5d8bb; }
+html[data-theme="light"] body.promo-page .brand-name,
+html[data-theme="light"] body.promo-page .main-nav a { color: #203123; }
+html[data-theme="light"] body.promo-page .brand-name span,
+html[data-theme="light"] body.promo-page .footer-brand,
+html[data-theme="light"] body.promo-page .main-nav a:hover,
+html[data-theme="light"] body.promo-page .main-nav a.active { color: #316b30; }
+html[data-theme="light"] body.promo-page .main-nav a.active::after { background: #70a92f; }
+html[data-theme="light"] body.promo-page .header-cta { color: #1e310e; background: #a9db70; border-color: #85b951; }
+html[data-theme="light"] body.promo-page .header-cta:hover { background: #bce589; }
+html[data-theme="light"] body.promo-page .theme-toggle { color: #29452b; background: #f4f9ef; border-color: #b8cfae; }
+html[data-theme="light"] body.promo-page .theme-toggle:hover { color: #29452b; background: #e7f2de; border-color: #79a44c; }
+html[data-theme="light"] body.promo-page .tiktok-promo {
+  color: var(--promo-ink);
+  background: radial-gradient(ellipse at 0% 12%, #b3dc8870, transparent 38%),
+    radial-gradient(ellipse at 100% 75%, #c7e49570, transparent 33%),
+    linear-gradient(135deg, #f5faf1 0%, #eef6e9 50%, #f8fbf4 100%);
+}
+html[data-theme="light"] body.promo-page .tiktok-promo::before { opacity: .28; background-image: linear-gradient(#8ab66a30 1px, transparent 1px), linear-gradient(90deg, #8ab66a30 1px, transparent 1px); }
+html[data-theme="light"] body.promo-page .breadcrumb { color: #53664e; }
+html[data-theme="light"] body.promo-page .breadcrumb a { color: #316b30; }
+html[data-theme="light"] body.promo-page .tiktok-promo-kicker { color: #35592b; border-color: #93b57a; background: #edf7e6; }
+html[data-theme="light"] body.promo-page .tiktok-kicker-dot { background: #70a92f; box-shadow: 0 0 10px #70a92f66; }
+html[data-theme="light"] body.promo-page .tiktok-promo h1 { color: #203123; }
+html[data-theme="light"] body.promo-page .tiktok-promo h1 span { color: #5c8d18; text-shadow: none; }
+html[data-theme="light"] body.promo-page .tiktok-promo-lead { color: #3f5440; }
+html[data-theme="light"] body.promo-page .tiktok-promo-lead strong,
+html[data-theme="light"] body.promo-page .tiktok-promo-detail strong { color: #315e24; }
+html[data-theme="light"] body.promo-page .tiktok-promo-detail { color: #53664e; border-color: #73a632; }
+html[data-theme="light"] body.promo-page .tiktok-button-primary { color: #fff; background: #386b2f; box-shadow: 0 7px 24px #386b2f26; }
+html[data-theme="light"] body.promo-page .tiktok-button-primary:hover { background: #285b29; }
+html[data-theme="light"] body.promo-page .tiktok-button-secondary { color: #285b29; border-color: #91b783; background: #fff; }
+html[data-theme="light"] body.promo-page .tiktok-button-secondary:hover { background: #eaf5e2; border-color: #6c9e2f; }
+html[data-theme="light"] body.promo-page .tiktok-qr-card { border-color: #9cbe75; background: #fff; box-shadow: 0 20px 75px #30432220, 0 0 40px #91c90012; }
+html[data-theme="light"] body.promo-page .tiktok-qr-card > p { color: #53664e; }
+html[data-theme="light"] body.promo-page .tiktok-qr-card > p strong { color: #315e24; }
+html[data-theme="light"] body.promo-page .tiktok-steps article { border-color: #c5d8bb; background: linear-gradient(135deg, #fff, #f3f8ee); }
+html[data-theme="light"] body.promo-page .tiktok-step-number { color: #637859; }
+html[data-theme="light"] body.promo-page .tiktok-step-icon { color: #49701e; background: #e8f2dd; }
+html[data-theme="light"] body.promo-page .tiktok-step-follow { color: #db4262; background: #fae9ed; }
+html[data-theme="light"] body.promo-page .tiktok-steps p { color: #53664e; }
+html[data-theme="light"] body.promo-page .tiktok-steps p strong { color: #315e24; }
+html[data-theme="light"] body.promo-page .tiktok-promo-footer { color: #53664e; }
+html[data-theme="light"] body.promo-page .tiktok-promo-footer a { color: #316b30; }
+html[data-theme="light"] body.promo-page .footer-brand { color: #316b30; }
+html[data-theme="light"] body.promo-page .motion-toggle { color: #425a3e; border-color: #b8cfae; }
+html[data-theme="light"] body.promo-page .main-nav { background: #f4f9ef; border-color: #c5d8bb; }
+html[data-theme="light"] body.promo-page .main-nav a,
+html[data-theme="light"] body.promo-page .main-nav a.active { color: #203123; }
+html[data-theme="light"] body.promo-page .menu-toggle { color: #203123; background: #e7f2de; border-color: #b8cfae; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}

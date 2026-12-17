@@ -14,6 +14,12 @@
   <meta property="og:description" content="Tem đúng phom từng đời xe, thiết kế phối màu theo yêu cầu, file vector chuẩn in ấn và tem thành phẩm sắc nét từ ManaDecal.">
   <meta property="og:url" content="https://mana-decal-studio.versatilehost2.chatgpt.site/loi-ich">
   <meta property="og:image" content="https://mana-decal-studio.versatilehost2.chatgpt.site/assets/mana-cover-interactive.webp">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("mana-theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch {}
+  </script>
   <link rel="icon" type="image/png" href="assets/mana-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +32,8 @@
   <link rel="stylesheet" href="light-pages.css?v=white-home">
   <link rel="stylesheet" href="interactive.css?v=1">
   <link rel="stylesheet" href="tiktok-promo.css?v=2">
-  <script src="app.js?v=interactive" defer></script>
+  <link rel="stylesheet" href="theme-toggle.css?v=1">
+  <script src="app.js?v=theme-toggle-1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"4 lý do nên chọn tem ManaDecal","url":"https://mana-decal-studio.versatilehost2.chatgpt.site/loi-ich","inLanguage":"vi"}</script>
 </head>
 <body class="inner-page">
@@ -36,6 +43,8 @@
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></symbol>
   </svg>
   <header class="site-header">
     <div class="header-inner wrap">
@@ -51,6 +60,9 @@
         <a class="active" aria-current="page" href="loi-ich">Vì sao chọn</a>
         <a href="./#lien-he">Liên hệ</a>
       </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+        <svg class="line-icon" aria-hidden="true"><use href="#moon"/></svg><span data-theme-label>Tối</span>
+      </button>
       <a class="header-cta" href="#lien-he" data-qr="Chat Zalo" aria-haspopup="dialog" aria-controls="qr-zalo"><svg class="line-icon"><use href="#chat"/></svg> Chat Zalo</a>
     </div>
   </header>
