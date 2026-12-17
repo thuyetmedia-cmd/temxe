@@ -23,7 +23,8 @@ function writePage(path, options) {
     ROOT: root, BODY: options.body, BODYCLASS: options.bodyClass || "inner-page",
     SCHEMA: schema, NAV_HOME: options.nav === "home" ? 'class="active" aria-current="page"' : "",
     NAV_PRODUCTS: options.nav === "products" ? 'class="active"' : "",
-    NAV_BENEFITS: options.nav === "benefits" ? 'class="active" aria-current="page"' : ""
+    NAV_BENEFITS: options.nav === "benefits" ? 'class="active" aria-current="page"' : "",
+    NAV_PROMO: options.nav === "promo" ? 'class="active" aria-current="page"' : ""
   };
   const html = shell.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => values[key] ?? "")
     .replace(/href="([^"]*?)\.html(?=[#?"])/g, (_, path) =>
@@ -200,7 +201,48 @@ writePage("loi-ich.html", { title: "4 lý do chọn tem ManaDecal và cách ch�
   body: benefitsBody, nav: "benefits", schema: { "@context": "https://schema.org", "@type": "Article",
     headline: "4 lý do nên chọn tem ManaDecal", url: base + "loi-ich", inLanguage: "vi" } });
 
-const urls = ["", "loi-ich.html", ...models.map(modelUrl),
+const tiktokPromoBody = `<section class="tiktok-promo" aria-labelledby="tiktok-title">
+  <div class="wrap tiktok-promo-wrap">
+    <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true"> / </span><span aria-current="page">Ưu đãi TikTok</span></nav>
+    <div class="tiktok-promo-hero">
+      <div class="tiktok-promo-copy">
+        <p class="tiktok-promo-kicker"><span class="tiktok-kicker-dot" aria-hidden="true"></span> ƯU ĐÃI DÀNH RIÊNG CHO FOLLOWER</p>
+        <h1 id="tiktok-title">Follow TikTok,<br><span>giảm ngay 10%</span></h1>
+        <p class="tiktok-promo-lead">Quét mã để theo dõi <strong>@manadecal</strong>. Khám phá mẫu tem mới, cách phối màu và hậu trường thiết kế từ Mana Decal.</p>
+        <p class="tiktok-promo-detail">Khi đặt tem, nhắn shop rằng bạn đã follow TikTok để được hướng dẫn nhận ưu đãi giảm 10%.</p>
+        <div class="tiktok-promo-actions">
+          <a class="tiktok-button tiktok-button-primary" href="#tiktok-qr">Quét mã nhận ưu đãi <span aria-hidden="true">↓</span></a>
+          <a class="tiktok-button tiktok-button-secondary" href="https://www.tiktok.com/@manadecal" target="_blank" rel="noopener noreferrer">Mở TikTok <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="tiktok-promo-art" id="tiktok-qr">
+        <span class="tiktok-float-icon tiktok-float-note" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4v12.2a3.3 3.3 0 1 1-2-3V8.1l8-1.8v8.8a3.3 3.3 0 1 1-2-3V4.7L14 6z"/></svg></span>
+        <span class="tiktok-float-icon tiktok-float-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.7 7.3L21 12l-7.3 1.7L12 21l-1.7-7.3L3 12l7.3-2.7z"/></svg></span>
+        <span class="tiktok-float-icon tiktok-float-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11.1-8.8 11.1S3.2 13.9 3.2 8.8A4.3 4.3 0 0 1 12 6.9a4.3 4.3 0 0 1 8.8 1.9Z"/></svg></span>
+        <div class="tiktok-qr-card">
+          <span class="tiktok-discount-pill"><span aria-hidden="true">✦</span> FOLLOW &amp; SAVE 10%</span>
+          <img src="assets/tiktok-qr.png" width="1250" height="1250" loading="lazy" alt="Mã QR TikTok Mana Decal, tài khoản @manadecal">
+          <p><span class="tiktok-qr-note" aria-hidden="true">♪</span> Quét mã để follow <strong>@manadecal</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="tiktok-steps" aria-label="Cách nhận ưu đãi">
+      <article><span class="tiktok-step-number">01</span><span class="tiktok-step-icon" aria-hidden="true">▦</span><h2>Quét mã</h2><p>Dùng camera điện thoại để mở kênh TikTok Mana Decal.</p></article>
+      <article><span class="tiktok-step-number">02</span><span class="tiktok-step-icon tiktok-step-follow" aria-hidden="true">♥</span><h2>Nhấn Follow</h2><p>Theo dõi <strong>@manadecal</strong> để cập nhật mẫu tem và ý tưởng phối màu.</p></article>
+      <article><span class="tiktok-step-number">03</span><span class="tiktok-step-icon" aria-hidden="true">%</span><h2>Nhận giảm 10%</h2><p>Nhắn shop khi đặt tem và cho biết bạn đã follow để được hướng dẫn áp dụng ưu đãi.</p></article>
+    </div>
+    <div class="tiktok-promo-footer"><p>Chọn mẫu tem bạn thích — phần ưu đãi để Mana Decal lo.</p><a href="index.html#mau-tem">Khám phá bộ sưu tập tem xe</a></div>
+  </div>
+</section>`;
+
+writePage("uu-dai-tiktok.html", {
+  title: "Follow TikTok nhận ưu đãi giảm 10% | Mana Decal",
+  description: "Theo dõi TikTok @manadecal để xem mẫu tem xe mới và nhận ưu đãi giảm 10% khi đặt tem tại Mana Decal.",
+  bodyClass: "promo-page", body: tiktokPromoBody, nav: "promo",
+  schema: { "@context": "https://schema.org", "@type": "WebPage", name: "Ưu đãi TikTok giảm 10% | Mana Decal", url: base + "uu-dai-tiktok", inLanguage: "vi" }
+});
+
+const urls = ["", "loi-ich.html", "uu-dai-tiktok.html", ...models.map(modelUrl),
   ...models.flatMap((model) => productsFor(model).map((_, i) => productUrl(model, i)))];
 writeFileSync(resolve(dist, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
   urls.map((url) => "<url><loc>" + base + publicPath(url) + "</loc></url>").join("") + "</urlset>\n");

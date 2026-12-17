@@ -4,9 +4,9 @@ import { models, productsFor, imagePath } from "./catalog.mjs";
 
 const dist = resolve("dist");
 const fail = (message) => { throw new Error(message); };
-const pages = ["index.html", "loi-ich.html", ...readdirSync(resolve(dist, "san-pham")).filter((f) => f.endsWith(".html")).map((f) => "san-pham/" + f)];
+const pages = ["index.html", "loi-ich.html", "uu-dai-tiktok.html", ...readdirSync(resolve(dist, "san-pham")).filter((f) => f.endsWith(".html")).map((f) => "san-pham/" + f)];
 const productCount = models.reduce((sum, model) => sum + productsFor(model).length, 0);
-const expectedPages = 2 + models.length + productCount;
+const expectedPages = 3 + models.length + productCount;
 if (pages.length !== expectedPages) fail("Expected " + expectedPages + " pages, found " + pages.length);
 const titles = new Set();
 const canonicals = new Set();
