@@ -16,7 +16,7 @@
   --radius: 10px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { margin: 0; background: var(--ink); color: #f7f8f4; font-family: "Be Vietnam Pro", Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -28,7 +28,7 @@ svg { display: block; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .line-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 .wrap { width: min(100% - 112px, 1392px); margin-inline: auto; }
-.site-header { position: relative; z-index: 3; background: #111212; border-bottom: 1px solid #303232; }
+.site-header { position: sticky; top: 0; z-index: 100; background: #111212; border-bottom: 1px solid #303232; box-shadow: 0 5px 18px rgba(0,0,0,.12); }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand-mark { display: grid; place-items: center; width: 45px; height: 39px; background: var(--lime); color: var(--ink); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
@@ -132,6 +132,7 @@ textarea { resize: vertical; }
   .card-content { padding: 12px; }
 }
 @media (max-width: 760px) {
+  html { scroll-padding-top: 78px; }
   .wrap { width: calc(100% - 36px); }
   .header-inner { min-height: 64px; gap: 10px; }
   .brand-mark { width: 36px; height: 32px; }
