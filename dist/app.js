@@ -86,9 +86,109 @@ function triggerDecalBurst() {
 }
 coverArt?.addEventListener("click", triggerDecalBurst);
 
+const cursorCanvas = document.querySelector("[data-cursor-trail]");
+const cursorContext = cursorCanvas?.getContext("2d", { alpha: true });
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let cursorParticles = [];
+let cursorLastPoint;
+let cursorSpacing = 0;
+let cursorFrame = 0;
+let cursorPixelRatio = 1;
+function resizeCursorCanvas() {
+  if (!cursorCanvas || !cursorContext) return;
+  cursorPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  cursorCanvas.width = Math.round(window.innerWidth * cursorPixelRatio);
+  cursorCanvas.height = Math.round(window.innerHeight * cursorPixelRatio);
+  cursorContext.setTransform(cursorPixelRatio, 0, 0, cursorPixelRatio, 0, 0);
+  cursorContext.imageSmoothingEnabled = false;
+}
+function clearCursorTrail() {
+  cursorParticles = [];
+  cursorLastPoint = undefined;
+  cursorSpacing = 0;
+  if (cursorFrame) window.cancelAnimationFrame(cursorFrame);
+  cursorFrame = 0;
+  cursorContext?.clearRect(0, 0, window.innerWidth, window.innerHeight);
+}
+function addCursorPixel(x, y) {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const colors = dark ? ["#c9ff4d", "#a7e34a", "#f1ffd2"] : ["#4d862b", "#72a832", "#a4ce68"];
+  const size = 6 + Math.floor(Math.random() * 6);
+  cursorParticles.push({
+    x: Math.round(x + (Math.random() - .5) * 5),
+    y: Math.round(y + (Math.random() - .5) * 5),
+    size,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    born: performance.now(),
+    life: 480 + Math.random() * 280,
+    driftX: (Math.random() - .5) * 18,
+    driftY: -10 - Math.random() * 22
+  });
+  if (!cursorFrame) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
+}
+function drawCursorTrail(now) {
+  cursorFrame = 0;
+  if (!cursorCanvas || !cursorContext) return;
+  cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  cursorParticles = cursorParticles.filter((particle) => {
+    const progress = (now - particle.born) / particle.life;
+    if (progress >= 1) return false;
+    const fade = 1 - progress;
+    cursorContext.globalAlpha = fade * .84;
+    cursorContext.fillStyle = particle.color;
+    cursorContext.fillRect(
+      Math.round(particle.x + particle.driftX * progress),
+      Math.round(particle.y + particle.driftY * progress),
+      Math.max(2, Math.round(particle.size * (.55 + fade * .45))),
+      Math.max(2, Math.round(particle.size * (.55 + fade * .45)))
+    );
+    return true;
+  });
+  cursorContext.globalAlpha = 1;
+  if (cursorParticles.length) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
+}
+function onCursorMove(event) {
+  if (!cursorContext || !finePointer.matches || reducedMotion.matches ||
+      document.body.classList.contains("motion-paused") || event.pointerType === "touch") return;
+  const point = { x: event.clientX, y: event.clientY };
+  if (!cursorLastPoint) {
+    addCursorPixel(point.x, point.y);
+    cursorLastPoint = point;
+    return;
+  }
+  const dx = point.x - cursorLastPoint.x;
+  const dy = point.y - cursorLastPoint.y;
+  const distance = Math.hypot(dx, dy);
+  if (!distance) return;
+  const spacing = 19;
+  let next = spacing - cursorSpacing;
+  while (next <= distance) {
+    const ratio = next / distance;
+    addCursorPixel(cursorLastPoint.x + dx * ratio, cursorLastPoint.y + dy * ratio);
+    next += spacing;
+  }
+  cursorSpacing = (cursorSpacing + distance) % spacing;
+  cursorLastPoint = point;
+}
+if (cursorContext && finePointer.matches && !reducedMotion.matches) {
+  resizeCursorCanvas();
+  window.addEventListener("resize", resizeCursorCanvas, { passive: true });
+  window.addEventListener("pointermove", onCursorMove, { passive: true });
+  window.addEventListener("blur", clearCursorTrail);
+  document.addEventListener("pointerleave", clearCursorTrail);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearCursorTrail(); });
+  finePointer.addEventListener?.("change", (event) => {
+    if (event.matches) resizeCursorCanvas();
+    else clearCursorTrail();
+  });
+  reducedMotion.addEventListener?.("change", (event) => { if (event.matches) clearCursorTrail(); });
+}
+
 const motion = document.querySelector("[data-motion-toggle]");
 function setMotionPaused(paused) {
   document.body.classList.toggle("motion-paused", paused);
+  if (paused) clearCursorTrail();
   if (motion) {
     motion.setAttribute("aria-pressed", String(paused));
     motion.textContent = paused ? "Bật chuyển động" : "Tạm dừng chuyển động";

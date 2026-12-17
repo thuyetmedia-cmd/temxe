@@ -1,0 +1,52 @@
+:root { --mana-sticker-color: #57913a; }
+html[data-theme="dark"] { --mana-sticker-color: #c8f85b; }
+html[data-theme="light"] body.promo-page { --mana-sticker-color: #5e922b; }
+.mana-motion-stickers {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mana-motion-sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  padding: 7px;
+  color: var(--mana-sticker-color);
+  border: 1px solid color-mix(in srgb, currentColor 44%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  box-shadow: 0 7px 20px #101b0d18, inset 0 1px 0 #ffffff66;
+  opacity: .7;
+  animation: mana-sticker-float 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+.mana-motion-sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sticker-sheet { left: 10px; top: 31vh; animation-delay: -.8s; }
+.sticker-bike { right: 10px; top: 47vh; animation-duration: 8.4s; animation-delay: -3.4s; }
+.sticker-pen { left: 10px; top: 68vh; animation-duration: 9s; animation-delay: -5.2s; }
+.sticker-spark { right: 10px; top: 76vh; width: 32px; padding: 5px; animation-duration: 6.8s; animation-delay: -2.1s; }
+@keyframes mana-sticker-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(5deg); }
+}
+.mana-cursor-trail {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.motion-paused .mana-motion-sticker { animation-play-state: paused; }
+@media (max-width: 1099px), (hover: none), (pointer: coarse) {
+  .mana-motion-stickers, .mana-cursor-trail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mana-motion-sticker { animation: none !important; will-change: auto; }
+  .mana-cursor-trail { display: none; }
+}
