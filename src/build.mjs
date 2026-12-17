@@ -82,10 +82,10 @@ function catalog(model, root, home) {
 }
 
 const benefits = [
-  ["10 năm kinh nghiệm", "Đã phục vụ nhiều khách hàng, ManaDecal thấu hiểu nhu cầu và những yêu cầu khác nhau khi thiết kế tem xe."],
-  ["Thông tin được xác thực", "Thông tin về dòng xe, mẫu tem và yêu cầu in được kiểm tra, đối chiếu trước khi xác nhận để bạn yên tâm lựa chọn."],
-  ["File vector chuẩn in ấn", "File vector giữ đường nét sắc nét khi thay đổi kích thước, thuận tiện cho việc gia công và in tem theo kích thước phù hợp."],
-  ["Tư vấn theo phong cách riêng", "ManaDecal hỗ trợ chọn mẫu và phối màu theo sở thích, màu sơn và kiểu dáng xe để tạo diện mạo mang dấu ấn riêng."]
+  ["Phom tem chuẩn từng đời xe", "Khuôn tem được đo đạc và tinh chỉnh trực tiếp theo dáng dàn áo thực tế. Dán lên xe ôm khít từng đường cong, không hụt mí hay lệch góc; thợ mua file về có thể in cắt ngay mà không mất công căn chỉnh lại."],
+  ["Thiết kế & phối màu theo gu riêng", "Hỗ trợ đổi màu theo màu sơn hoặc giấy tờ xe, thêm tên, số, logo theo yêu cầu. Bạn được xem trước bản phối thực tế và chỉnh sửa đến khi ưng ý trước khi chốt in hoặc xuất file."],
+  ["File vector gốc, chuẩn thông số in ấn", "File thiết kế sạch nét, tách lớp rõ ràng, không vỡ hình khi phóng to thu nhỏ và đi kèm sẵn đường bế. Phù hợp cho cả anh em thiết kế lẫn xưởng in tải về là xuất máy chạy được luôn."],
+  ["Tem in sắc nét, bám chắc không hại sơn", "Tem thành phẩm sử dụng chất liệu decal dẻo dễ dán, mực in chuẩn màu và được cán màng bảo vệ chống trầy, hạn chế bay màu dưới nắng mưa. Khi cần đổi mẫu mới, lột ra sạch sẽ, không để lại keo chết trên sơn zin."]
 ];
 
 function benefitCards() {
@@ -186,7 +186,7 @@ for (const model of models) {
 const benefitsBody = '<section class="benefits-page grid-field">' + ribbon() + '<div class="wrap benefits-inner">' +
   breadcrumb([["Trang chủ", "index.html"], ["Vì sao chọn ManaDecal", ""]]) +
   '<div class="benefits-heading"><div class="eyebrow section-eyebrow"><span class="square-mark"></span> MANA DECAL</div>' +
-  '<h1>4 LÝ DO NÊN CHỌN TEM MANADECAL</h1><p>Từ tư vấn đến thiết kế file in, cùng bạn chọn bộ tem phù hợp.</p></div>' +
+  '<h1>4 LÝ DO NÊN CHỌN TEM MANADECAL</h1><p>Thiết kế theo yêu cầu, bán tem thành phẩm và cung cấp file in cho khách lẻ, thợ và xưởng.</p></div>' +
   benefitCards() + '</div></section>' +
   '<section class="seo-guide"><div class="wrap guide-inner"><h2>CHỌN TEM XE MÁY PHÙ HỢP</h2>' +
   '<p>Khi tìm tem dán xe máy, hãy đối chiếu dòng xe, đời xe và hình dáng dàn áo. Decal xe máy có thể tạo sọc thể thao hoặc điểm nhấn tối giản tùy cách phối màu. Bề mặt dán cần sạch, khô và phẳng để tem bám đều.</p>' +
@@ -197,7 +197,7 @@ const benefitsBody = '<section class="benefits-page grid-field">' + ribbon() + '
   '<details><summary>Chọn tem bóng hay tem nhám?</summary><p>Tem bóng phản chiếu ánh sáng rõ hơn, còn tem nhám cho cảm giác dịu và ít phản chiếu. Hãy xem chất liệu thực tế trước khi chọn.</p></details>' +
   '</div></section>' + contact();
 writePage("loi-ich.html", { title: "4 lý do chọn tem ManaDecal và cách chọn mẫu tem xe máy",
-  description: "Khám phá 4 lý do chọn tem ManaDecal, kinh nghiệm tư vấn, file vector in ấn và hướng dẫn chọn tem xe máy theo dòng xe.",
+  description: "Tem đúng phom từng đời xe, thiết kế phối màu theo yêu cầu, file vector chuẩn in ấn và tem thành phẩm sắc nét từ ManaDecal.",
   body: benefitsBody, nav: "benefits", schema: { "@context": "https://schema.org", "@type": "Article",
     headline: "4 lý do nên chọn tem ManaDecal", url: base + "loi-ich", inLanguage: "vi" } });
 
