@@ -20,15 +20,15 @@ export const styles = [
 ];
 
 const exciter150Products = [
-  { name: "Tem xe Exciter 155 arai hoa đào xanh GP", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 arai xanh", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 arai lửa đỏ đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 technology", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 samurai xanh đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 REDBULL tem đấu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 redbull  xam đỏ vàng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 REDBULL đen gray", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 155 lửa XANH trắng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." }
+  { name: "Tem xe Exciter 150 arai hoa đào xanh GP", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 arai xanh", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 arai lửa đỏ đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 technology", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 samurai xanh đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 REDBULL tem đấu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 redbull  xam đỏ vàng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 REDBULL đen gray", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem xe Exciter 150 lửa XANH trắng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." }
 ];
 
 const exciter155Products = [
