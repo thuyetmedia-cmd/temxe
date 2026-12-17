@@ -134,7 +134,7 @@
 .promo-page .tiktok-button-secondary:hover { border-color: var(--promo-lime); background: #172912; }
 .promo-page .tiktok-promo-art {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 480px);
   justify-self: center;
   scroll-margin-top: 28px;
 }
@@ -147,31 +147,11 @@
   background: #050806;
   box-shadow: 0 20px 75px #0009, 0 0 40px #91c90020;
 }
-.promo-page .tiktok-discount-pill {
-  position: absolute;
-  z-index: 1;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border: 1px solid #caff0099;
-  border-radius: 99px;
-  color: #edffad;
-  background: #101806e8;
-  box-shadow: 0 5px 18px #0008;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .08em;
-  white-space: nowrap;
-}
 .promo-page .tiktok-qr-card img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 14px;
 }
 .promo-page .tiktok-qr-card > p {
@@ -280,7 +260,6 @@
 @media (max-width: 420px) {
   .promo-page .tiktok-promo-actions { align-items: stretch; flex-direction: column; }
   .promo-page .tiktok-button { width: 100%; }
-  .promo-page .tiktok-discount-pill { top: 17px; font-size: 9px; }
   .promo-page .tiktok-float-note { right: -4%; }
   .promo-page .tiktok-float-spark { left: -5%; }
 }

@@ -220,8 +220,7 @@ const tiktokPromoBody = `<section class="tiktok-promo" aria-labelledby="tiktok-t
         <span class="tiktok-float-icon tiktok-float-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.7 7.3L21 12l-7.3 1.7L12 21l-1.7-7.3L3 12l7.3-2.7z"/></svg></span>
         <span class="tiktok-float-icon tiktok-float-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11.1-8.8 11.1S3.2 13.9 3.2 8.8A4.3 4.3 0 0 1 12 6.9a4.3 4.3 0 0 1 8.8 1.9Z"/></svg></span>
         <div class="tiktok-qr-card">
-          <span class="tiktok-discount-pill"><span aria-hidden="true">✦</span> FOLLOW &amp; SAVE 10%</span>
-          <img src="assets/tiktok-qr.png" width="1250" height="1250" loading="lazy" alt="Mã QR TikTok Mana Decal, tài khoản @manadecal">
+          <img src="assets/tiktok-qr-mana-decal-v2.png" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" alt="Ảnh mã QR TikTok Mana Decal, tài khoản @manadecal">
           <p><span class="tiktok-qr-note" aria-hidden="true">♪</span> Quét mã để follow <strong>@manadecal</strong></p>
         </div>
       </div>
