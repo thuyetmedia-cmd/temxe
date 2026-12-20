@@ -28,7 +28,20 @@ const exciter150Products = [
   { name: "Tem xe Exciter 150 REDBULL tem đấu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
   { name: "Tem xe Exciter 150 redbull  xam đỏ vàng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
   { name: "Tem xe Exciter 150 REDBULL đen gray", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
-  { name: "Tem xe Exciter 150 lửa XANH trắng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." }
+  { name: "Tem xe Exciter 150 lửa XANH trắng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm." },
+  { name: "Tem exciter 150 99 logo đấu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 99 logo đấu.png" },
+  { name: "Tem exciter 150 arai ngôi sao", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 arai ngôi sao.png" },
+  { name: "Tem exciter 150 arai phi tiêu", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 arai phi tiêu.png" },
+  { name: "Tem exciter 150 cá mập venom", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 cá mập venom.png" },
+  { name: "Tem exciter 150 dragon ball by mana decal", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 dragon ball by mana decal.png" },
+  { name: "Tem exciter 150 gundam by manadecal", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 gundam by manadecal.png" },
+  { name: "Tem exciter 150 gundam by mandecal xanh đỏ", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 gundam by mandecal xanh đỏ.png" },
+  { name: "Tem exciter 150 lửa arai đỏ đen by mana decal", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 lửa arai đỏ đen by mana decal.png" },
+  { name: "Tem exciter 150 monster", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 monster.png" },
+  { name: "Tem exciter 150 nike độc đáo", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 nike độc đáo.png" },
+  { name: "Tem exciter 150 răng venom ngầu đỏ đen", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 răng venom ngầu đỏ đen.png" },
+  { name: "Tem exciter 150 rồng vip", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 rồng vip.png" },
+  { name: "Tem exciter 150 spoon xanh vàng", color: "Theo mẫu ảnh", detail: "Mẫu tem xe được trình bày theo ảnh sản phẩm.", image: "Tem exciter 150 spoon xanh vàng.png" }
 ];
 
 const exciter155Products = [
@@ -75,5 +88,6 @@ export const productsFor = (model) => model.slug === "exciter-150"
 
 export const number = (index) => String(index + 1).padStart(2, "0");
 export const productSlug = (model, index) => model.slug + "-" + number(index);
-export const imagePath = (model, index) => "assets/products/" + model.slug + "/" + number(index) +
-  (model.slug === "exciter-150" ? ".png" : model.slug === "air-blade-160" || model.slug === "wave-110" ? ".webp" : ".jpg");
+export const imagePath = (model, index) => "assets/products/" + model.slug + "/" +
+  (productsFor(model)[index].image || number(index) +
+    (model.slug === "exciter-150" ? ".png" : model.slug === "air-blade-160" || model.slug === "wave-110" ? ".webp" : ".jpg"));
